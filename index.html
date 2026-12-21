@@ -1,7 +1,451 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>دخول الاختبار العملي | التقنية الرقمية</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://script.google.com https://script.googleusercontent.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>اختبار عملي نهائي الفصل الدراسي الأول 1448هـ — تقنية رقمية 1-1</title>
 <style>
-:root{font:16px/1.75 'Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#2a2118;background:#171106}*{box-sizing:border-box}body{margin:0;min-block-size:100vh;display:grid;place-items:center;padding:16px}main{width:min(100%,640px);padding:clamp(20px,6vw,46px);border:double 5px #c39329;border-radius:22px;background:radial-gradient(ellipse at 50% 0,#493715,#211809 78%);box-shadow:0 14px 42px #0007;color:#fff3d8}strong{color:#f3d77e;font-size:.88rem}h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.45;margin:.35em 0;color:#fee6a0}p{margin:.6em 0}.enter{display:flex;align-items:center;justify-content:center;min-height:54px;padding:7px 16px;margin-top:23px;border:1px solid #e9c964;border-radius:10px;background:linear-gradient(120deg,#f6da83,#c08722);color:#211403;font-weight:800;text-decoration:none;text-align:center}.enter:focus-visible{outline:3px solid white;outline-offset:3px}.help{font-size:.89rem;color:#f6e7ba;margin-top:16px}
+@page { size:A4; margin:13mm 12mm; @bottom-center { content:"الوحدة الرابعة: البرمجة بلغة HTML — صفحة " counter(page) " من " counter(pages); font-family:"Noto Sans Arabic",sans-serif; font-size:9pt; color:#64748b; } }
+@font-face{font-family:CodeMix;src:local("DejaVu Sans Mono");unicode-range:U+0000-024F,U+2000-206F;}
+@font-face{font-family:CodeMix;src:local("Noto Sans Arabic");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#1e293b;margin:0;background:#eef2f7;line-height:1.65}
+.sheet{max-width:860px;margin:24px auto;background:#fff;padding:30px 34px;border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+h1{font-size:25px;margin:0;color:#0f3b5c;line-height:1.4}
+.sub{color:#64748b;margin:2px 0 16px;font-size:14px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:1.5px dashed #cbd5e1;border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:15px}
+.meta b{color:#0f3b5c}
+.blank{display:inline-block;min-width:160px;border-bottom:1.5px solid #94a3b8}
+.blank.sm{min-width:85px} .blank.md{min-width:110px}
+.total{margin-inline-start:auto;background:#0e7490;color:#fff;font-weight:700;border-radius:10px;padding:6px 16px;font-size:17px;white-space:nowrap}
+.total .tblank{display:inline-block;min-width:44px;border-bottom:2px solid #fff;text-align:center}
+.instructions{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:10px 18px;margin-bottom:6px}
+.instructions b{color:#075985}
+.instructions ul{margin:4px 0;padding-right:20px}
+h2.section{font-size:17px;color:#fff;background:linear-gradient(90deg,#0e7490,#155e75);border-radius:8px;padding:6px 14px;margin:15px 0 8px;break-after:avoid}
+.step{border:1.5px solid #e2e8f0;border-radius:12px;padding:9px 15px 8px;margin:0 0 9px;break-inside:avoid;background:#fff}
+.step-head{display:flex;align-items:center;gap:10px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#0e7490;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0;font-size:16.5px;color:#0f3b5c;flex:1}
+.grade-box{flex:0 0 auto;background:#fffbeb;border:1.5px solid #fcd34d;color:#92400e;border-radius:8px;padding:2px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.gblank{display:inline-block;min-width:34px;border-bottom:1.5px solid #92400e}
+.inst{margin:6px 0 8px;font-size:15px}
+pre.code{direction:ltr;text-align:left;font-family:CodeMix,Consolas,monospace;font-size:12.5px;line-height:1.55;background:#0f172a;color:#e2e8f0;border-radius:9px;padding:8px 13px;margin:0 0 6px;white-space:pre-wrap;word-break:break-word}
+.done{font-size:14px;color:#155e75;font-weight:600}
+.done .box{font-size:18px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:5px 0;border-bottom:1px dotted #e2e8f0}
+.check li::before{content:"☐ ";font-size:17px;color:#0e7490}
+.final{margin-top:20px;border:2px solid #0e7490;border-radius:12px;padding:14px 18px;break-inside:avoid}
+.final .row{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:16px}
+.final-total{font-size:20px;font-weight:800;color:#0f3b5c}
+.final-total .tblank{display:inline-block;min-width:52px;border-bottom:2.5px solid #0f3b5c;text-align:center}
+.foot{margin-top:14px;font-size:14.5px;color:#475569}
+code.inline{direction:ltr;unicode-bidi:embed;font-family:CodeMix,monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:0 6px;font-size:13.5px;color:#b45309}
+@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}pre.code{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== interactive self-assessment ===== */
+.meta label{font-weight:700;color:#0f3b5c}
+.meta input{font:inherit;font-size:15px;border:none;border-bottom:1.5px solid #94a3b8;background:transparent;padding:2px 6px;min-height:34px;color:#1e293b}
+.meta input:focus{outline:2px solid #0e7490;outline-offset:1px;border-radius:6px}
+#studentName{width:190px;max-width:60vw}
+.meta select{font:inherit;font-size:15px;font-weight:700;color:#0f3b5c;border:1.5px solid #94a3b8;border-radius:9px;background:#f0f9ff;padding:4px 10px;min-height:38px;cursor:pointer}
+.meta select:focus{outline:2px solid #0e7490;outline-offset:1px}
+/* ===== exam date & live clock card ===== */
+.datetime-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#0f3b5c,#0e7490);color:#fff;border-radius:14px;padding:12px 18px;margin:0 0 14px;box-shadow:0 6px 18px rgba(15,59,92,.28)}
+.datetime-card .dt-date{font-size:17px;font-weight:800;line-height:1.5}
+.datetime-card .dt-date small{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.datetime-card .dt-clock{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:4px 18px 6px}
+.datetime-card .dt-clock .time{font-size:26px;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.datetime-card .dt-clock small{display:block;font-size:12px;font-weight:600;opacity:.88}
+.datetime-card .dt-start{font-size:13.5px;font-weight:600;opacity:.95;white-space:nowrap}
+@media (max-width:640px){.datetime-card{gap:10px;padding:12px 14px}.datetime-card .dt-date{font-size:16px}.datetime-card .dt-clock{margin-inline-start:0}.datetime-card .dt-clock .time{font-size:23px}}
+.hint{font-size:14.5px;color:#475569;margin:0 0 10px}
+.scorebar{position:sticky;top:0;z-index:50;background:#0f3b5c;color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(15,59,92,.35)}
+.scorebar .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.score-big{font-size:22px;font-weight:800;white-space:nowrap}
+.score-big .of{font-size:15px;font-weight:600;opacity:.85}
+.score-pct{font-size:17px;font-weight:700;background:rgba(255,255,255,.16);border-radius:8px;padding:2px 12px;white-space:nowrap}
+.score-count{font-size:14.5px;opacity:.92;white-space:nowrap}
+.progress{flex:1 1 140px;height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;min-width:110px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#4ade80);border-radius:99px;transition:width .45s ease}
+.scorebar .actions{display:flex;gap:8px;margin-inline-start:auto}
+.btn{font:inherit;font-size:14.5px;font-weight:700;border-radius:9px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;padding:8px 14px;min-height:42px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.14)} .btn:active{transform:scale(.98)}
+.btn.primary{background:#0e7490;border-color:#0e7490}
+.complete-msg{display:none;margin-top:8px;font-size:16px;font-weight:700;color:#bbf7d0}
+.scorebar.complete .complete-msg{display:block}
+.step{transition:border-color .25s,background .25s}
+.step.done-step{border-color:#22c55e;background:#f0fdf4}
+.step.done-step .num{background:#16a34a}
+.step .grade-box .gval{font-weight:800}
+.step.done-step .grade-box{background:#dcfce7;border-color:#22c55e;color:#166534}
+.self-btn{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:16px;font-weight:700;text-align:right;background:#f0f9ff;color:#075985;border:2px solid #7dd3fc;border-radius:11px;padding:12px 16px;min-height:52px;cursor:pointer}
+.self-btn:hover{background:#e0f2fe} .self-btn:active{transform:scale(.995)}
+.self-btn .box{flex:0 0 auto;width:28px;height:28px;border:2.5px solid #0284c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;background:#fff;color:#fff}
+.self-btn[aria-pressed="true"]{background:#16a34a;border-color:#15803d;color:#fff}
+.self-btn[aria-pressed="true"] .box{background:#fff;color:#16a34a;border-color:#fff}
+.final .result-line{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#finalGrade{font-size:18px;font-weight:800;color:#0e7490}
+@media (max-width:640px){
+ .sheet{margin:0 auto;padding:18px 14px;border-radius:0}
+ h1{font-size:21px} .score-big{font-size:19px}
+ .step-head{flex-wrap:wrap} pre.code{font-size:12px}
+ .scorebar .actions{margin-inline-start:0;width:100%} .scorebar .actions .btn{flex:1}
+}
+@media print{
+ .scorebar{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .scorebar .actions,.hint{display:none}
+ .self-btn{border:1.5px solid #94a3b8;background:#fff!important;color:#1e293b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .self-btn[aria-pressed="true"]{background:#dcfce7!important;color:#166534!important}
+ .step.done-step{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .meta input{border-bottom:1.5px solid #94a3b8}
+}
+
+#printSummary{display:none}
+@media print{
+ .sheet>*:not(#printSummary){display:none!important}
+ #printSummary{display:block!important;color:#1e293b}
+ #printSummary h1{font-size:22px;text-align:center}
+ #printSummary .ps-sub{text-align:center;color:#475569;margin:2px 0 18px}
+ #printSummary table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+ #printSummary th,#printSummary td{border:1.5px solid #94a3b8;padding:8px 12px;text-align:right}
+ #printSummary th{background:#f0f9ff;color:#0f3b5c;width:28%}
+ #printSummary .ps-score{font-size:26px;font-weight:800;color:#0f3b5c;text-align:center;border:2px solid #0e7490;border-radius:12px;padding:14px;margin:0 0 16px}
+ #printSummary .ps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}
+ #printSummary .ps-cell{border:1.5px solid #94a3b8;border-radius:8px;padding:6px;text-align:center;font-size:14px}
+ #printSummary .ps-cell.ok{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:700}
+ #printSummary .ps-cell.miss{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+ #printSummary .ps-sign{margin-top:26px;display:flex;gap:40px;font-size:15px}
+}
+
+/* ===== summary modal (visible even when window.print is blocked) ===== */
+#summaryModal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.74);overflow-y:auto;padding:14px}
+#summaryModal.open{display:block}
+.summary-card{max-width:820px;margin:18px auto;background:#fff;border-radius:14px;padding:26px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);color:#1e293b}
+.summary-card h1{font-size:22px;text-align:center}
+.summary-card .ps-sub{text-align:center;color:#475569;margin:2px 0 18px}
+.summary-card table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+.summary-card th,.summary-card td{border:1.5px solid #94a3b8;padding:8px 12px;text-align:right}
+.summary-card th{background:#f0f9ff;color:#0f3b5c;width:28%}
+.summary-card .ps-score{font-size:25px;font-weight:800;color:#0f3b5c;text-align:center;border:2px solid #0e7490;border-radius:12px;padding:14px;margin:0 0 16px}
+.summary-card .ps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}
+.summary-card .ps-cell{border:1.5px solid #94a3b8;border-radius:8px;padding:6px;text-align:center;font-size:14px}
+.summary-card .ps-cell.ok{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:700}
+.summary-card .ps-cell.miss{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.summary-card .ps-sign{margin-top:26px;display:flex;gap:40px;flex-wrap:wrap;font-size:15px}
+.modal-note{text-align:center;color:#475569;font-size:14.5px;margin:18px 0 0}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.modal-actions button{flex:1 1 150px;font:inherit;font-size:16px;font-weight:800;border-radius:11px;padding:13px 16px;min-height:54px;cursor:pointer;border:2px solid #0e7490;background:#0e7490;color:#fff}
+.modal-actions button.secondary{background:#fff;color:#0f3b5c}
+.modal-actions button:active{transform:scale(.98)}
+.modal-actions button:disabled{opacity:.55;cursor:default}
+#submitStatus{display:none;text-align:center;font-size:15px;font-weight:700;border-radius:10px;padding:10px 14px;margin:14px 0 0}
+#submitStatus.ok{display:block;background:#dcfce7;border:1.5px solid #22c55e;color:#166534}
+#submitStatus.err{display:block;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b}
+@media print{#summaryModal{display:none!important}}
+
+/* ===== three sections: 18+4+3 ===== */
+.score-breakdown{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13.5px}
+.score-breakdown span{background:rgba(255,255,255,.14);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.section-note{font-size:14.5px;color:#475569;margin:4px 0 10px}
+h2.section .sec-score{float:left;background:rgba(255,255,255,.22);border-radius:8px;padding:0 10px;font-size:14px}
+.teacher-task .num{background:#d97706}
+.explain-task .num{background:#0891b2}
+.self-btn.teacher-btn{background:#fffbeb;color:#92400e;border-color:#f59e0b}
+.self-btn.teacher-btn .box{border-color:#d97706}
+.self-btn.teacher-btn[aria-pressed="true"]{background:#d97706;border-color:#b45309;color:#fff}
+.self-btn:disabled{opacity:.45;cursor:not-allowed}
+textarea.answer{width:100%;font:inherit;font-size:15px;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;min-height:64px;resize:vertical;color:#1e293b;background:#fff}
+textarea.answer:focus{outline:2px solid #0e7490;outline-offset:1px}
+.explain-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.reveal-btn{flex:1 1 180px;font:inherit;font-size:15px;font-weight:700;border-radius:11px;padding:12px 16px;min-height:52px;cursor:pointer;border:2px solid #0891b2;background:#fff;color:#155e75}
+.reveal-btn:disabled{opacity:.45;cursor:not-allowed}
+.explain-actions .self-btn{flex:2 1 220px;width:auto}
+.model-answer{display:none;background:#ecfeff;border:1.5px solid #67e8f9;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.model-answer.show{display:block}
+.model-answer b{color:#155e75}
+.final .breakdown-line{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin-top:8px}
+.final .breakdown-line span{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:8px;padding:2px 12px}
+/* summary (modal + download + print) */
+.ps-table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:14.5px}
+.ps-table th,.ps-table td{border:1.5px solid #94a3b8;padding:6px 10px;text-align:right}
+.ps-table th{background:#f0f9ff;color:#0f3b5c}
+.ps-status{margin:0 0 8px;font-size:13.5px;line-height:1.55}
+.ps-status b{color:#0f3b5c}
+.ps-answers{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.ps-answers p{margin:4px 0}
+@media print{
+ #printSummary{font-size:13px}
+ #printSummary h1{font-size:19px}
+ #printSummary .ps-sub{margin-bottom:8px}
+ #printSummary table{margin-bottom:8px;font-size:13px}
+ #printSummary th,#printSummary td{padding:3px 8px}
+ #printSummary .ps-score{font-size:20px;padding:7px;margin-bottom:8px}
+ #printSummary .ps-grid{gap:4px;margin-bottom:6px}
+ #printSummary .ps-cell{padding:2px;font-size:12px}
+ #printSummary .ps-status{font-size:12px;margin-bottom:4px}
+ #printSummary .ps-answers{display:none!important}
+ #printSummary .ps-sign{margin-top:12px}
+ #printSummary p{margin:3px 0}
+}
+
+/* ===== per-step explanation clips ===== */
+.clip-box{margin:10px 0 4px}
+.clip-box summary{cursor:pointer;font-weight:800;color:#075985;background:#f0f9ff;border:2px solid #7dd3fc;border-radius:11px;padding:12px 16px;min-height:52px;display:flex;align-items:center;gap:8px;list-style:none}
+.clip-box summary::-webkit-details-marker{display:none}
+.clip-box video{width:100%;max-width:100%;border-radius:12px;margin-top:10px;background:#000}
+.exec-steps{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:11px;padding:10px 18px;margin:10px 0 4px}
+.exec-steps b{color:#92400e}
+.exec-steps ol{margin:6px 0;padding-right:22px}
+.supp-badge{display:inline-block;background:#7c3aed;color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;margin-inline-start:8px;vertical-align:middle}
+.supp-note{background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:11px;padding:10px 16px;margin:10px 0 4px;color:#4c1d95}
+@media print{.clip-box{display:none!important}}
+
+/* ===== student code answer boxes (single-file build) ===== */
+.code-answer{margin:12px 0}
+.code-answer label{display:block;font-weight:800;color:#0f3b5c;margin-bottom:6px}
+.code-answer textarea{width:100%;box-sizing:border-box;direction:ltr;text-align:left;
+  font-family:Consolas,'Courier New',monospace;font-size:15px;line-height:1.6;
+  background:#0f172a;color:#e2e8f0;border:2px solid #334155;border-radius:11px;
+  padding:12px;min-height:96px;resize:vertical;white-space:pre;overflow-x:auto}
+.code-answer textarea:focus{outline:3px solid #7dd3fc;outline-offset:1px}
+.code-answer textarea::placeholder{color:#94a3b8}
+.download-answers-row{margin:16px 0;text-align:center}
+.download-answers-btn{font:inherit;font-size:16px;font-weight:800;background:#0e7490;color:#fff;
+  border:none;border-radius:11px;padding:14px 22px;min-height:52px;cursor:pointer;width:100%;max-width:520px}
+.ps-code-answers{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:12px 0;text-align:right}
+.ps-code-answers h2{font-size:17px;color:#0f3b5c;margin:4px 0 10px}
+.ps-code-answers .ans{margin:0 0 12px}
+.ps-code-answers .ans b{color:#0f3b5c}
+.ps-code-answers pre{direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;
+  border-radius:9px;padding:10px 12px;overflow-x:auto;white-space:pre;
+  font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;margin:6px 0 0}
+.ps-code-answers .empty{color:#991b1b;font-weight:700}
+
+.match-feedback{display:none;margin:8px 0 2px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.6;border:1.5px solid #cbd5e1;background:#f8fafc}
+.match-feedback.show{display:block}
+.match-feedback.ok{background:#dcfce7;border-color:#22c55e;color:#166534}
+.match-feedback.near{background:#fef9c3;border-color:#eab308;color:#854d0e}
+.match-feedback.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.match-feedback.stale{background:#eff6ff;border-color:#93c5fd;color:#1e40af}
+.match-feedback b{font-size:16px}
+
+/* ===== no copy / no paste ===== */
+body,.sheet,pre.code,.exec-steps,.inst,.step h3,.section-note,.hint,h1,h2.section,.scorebar,.final,.check,details.clip-box summary{
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+pre.code,.exec-steps,.inst{-webkit-user-drag:none;user-drag:none;cursor:default}
+img,video,a{-webkit-user-drag:none;user-drag:none}
+input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+.paste-warning{display:none;margin:6px 0 2px;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:8px;padding:6px 12px;font-size:14.5px;font-weight:700}
+.paste-warning.show{display:block}
+#copyToast{position:fixed;inset-inline:16px;bottom:18px;z-index:9999;max-width:520px;margin:0 auto;background:#991b1b;color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+#copyToast.show{opacity:1}
+@media print{#copyToast,.paste-warning{display:none!important}}
 </style>
-</head><body><main><strong>الصف الأول الثانوي · التقنية الرقمية</strong><h1>الاختبار العملي النهائي</h1><p>اختر فصلك واكتب اسمك الكامل، ثم ابدأ الاختبار.</p><a class="enter" referrerpolicy="no-referrer" href="https://script.google.com/macros/s/AKfycbzpF6AWXDuz_sCOitEaGcUXTC6ZObAB5caSTe1uqgsEqeR0RNtIf3zy1IJm_HwqQe2PeQ/exec">الدخول إلى الاختبار</a><p class="help">لا تحتاج إلى رمز أو تسجيل دخول.</p></main></body></html>
+<style>
+:root{--ink:#251f21;--muted:#585254;--teal:#175c52;--jade:#225f55;--teal-pale:#e5f0eb;--gold:#fff0d7;--line:#dedbd5;--sand:#f4efec;--paper:#fff}
+[hidden]{display:none!important}body{background:var(--sand);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.72}.sheet{max-width:940px;width:calc(100% - 32px);margin:24px auto 36px;padding:0;background:transparent;border-radius:0;box-shadow:none}.exam-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#23463f,#103a36);border-radius:22px;padding:clamp(16px,4.3vw,42px);color:white;margin-bottom:15px}.exam-hero::before{content:"</>";position:absolute;inset-inline-end:5%;bottom:-27%;z-index:-1;opacity:.16;color:#9ee4cb;direction:ltr;font:700 clamp(62px,17vw,190px)/1 ui-monospace,monospace}.brandline{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#bce3d6;font-weight:700;font-size:.86rem}.teacher-label{font-size:.75rem;background:#ffefd7;color:#654320;border-radius:99px;padding:3px 10px;text-align:center}.exam-hero h1{font-size:clamp(1.55rem,4.3vw,2.8rem);line-height:1.4;color:#fff;margin:10px 0 5px}.exam-hero p{margin:0;color:#e8f5ef}.hero-count{display:inline-block;border:1px solid #6f9b8a;background:#285b50;padding:3px 11px;border-radius:99px;margin-top:13px;font-size:.84rem}.setup,.step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,27px);box-shadow:0 3px 14px #2d231607}.setup h2{margin:0;color:var(--teal);font-size:clamp(1.25rem,2.5vw,1.55rem)}.setup p{margin:6px 0 12px}.meta{border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;margin:14px 0}.meta label{display:block;margin:0 0 5px;color:var(--ink);font-size:.92rem}.meta select,#studentName{width:100%;max-width:none;border:1px solid #9caaa3;border-radius:11px;color:var(--ink);background:white;padding:6px 11px;min-height:48px}.meta select:disabled{color:#505c56;background:#efefeb;cursor:not-allowed}.exam-btn{font:700 .91rem/1.5 "Noto Sans Arabic",Tahoma,Arial,sans-serif;min-height:45px;background:#fff;color:#173b35;border:1px solid #afbeb7;border-radius:10px;padding:8px 15px;cursor:pointer}.exam-btn.primary{color:#fff;background:var(--teal);border-color:var(--teal)}.exam-btn:disabled{background:#e8edea;border-color:#c8d4ce;color:#57625c;cursor:not-allowed}.exam-btn:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.self-btn:focus-visible{outline:3px solid #267b69;outline-offset:3px}.guide-strip{border-radius:15px;background:#dcece5;color:#173a32;padding:11px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px;column-gap:10px;margin-bottom:10px;align-items:center}.guide-strip b{font-size:.9rem}#progressText,.identityLine{font-size:.82rem;color:#344d46}.mini-progress{grid-column:1/-1;height:5px;background:#c7ded4;border-radius:99px;overflow:hidden}.mini-progress span{display:block;height:100%;background:var(--teal);width:0}.step{margin:0}.step-head{flex-wrap:wrap;row-gap:2px}.step h3{color:var(--ink);font-size:clamp(1.16rem,3.4vw,1.55rem);line-height:1.4}.step .num{width:38px;height:38px;border-radius:10px;background:var(--teal);font-size:1rem}.step .grade-box{background:var(--teal-pale);border-color:#c8dfd5;color:#1f5449;font-size:.8rem}.step .inst{font-size:1rem;margin:12px 0;overflow-wrap:anywhere}.reference,.clip-box{border:1px solid #c7ddd4;border-radius:10px;padding:5px 10px;margin:7px 0;background:#f2f7f4}.reference summary,.clip-box summary{font:700 .9rem/1.75 "Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#174f43;min-height:42px;padding:8px 2px;cursor:pointer}.reference pre.code{font-size:14px}.clip-box video{max-width:100%;width:100%;background:#12221e;border-radius:8px}.code-answer textarea{min-height:130px;background:#f4f6f2;border-color:#a5b6ad;border-radius:10px;font-size:15px;resize:vertical}.code-answer textarea::placeholder{text-align:right;color:#5b665e}.code-answer label{text-align:start;font-size:.9rem;color:#193f35}.step .self-btn{width:auto;max-width:100%;min-height:44px;border:1px solid #bbd6c8;background:#edf6f0;color:#174c40;margin-top:5px}.exam-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}.submit-final{width:100%;min-height:64px;margin-top:12px;font-size:1.17rem}.notice{background:#f5ebd9;color:#654822;padding:9px 12px;border-radius:10px;font-size:.9rem;margin-top:13px!important}.question-jump{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.question-jump .exam-btn{padding:5px}.step textarea,.step code,.step pre{direction:ltr}.step textarea{text-align:left}
+@media(max-width:600px){.sheet{width:calc(100% - 22px);margin:11px auto 20px}.exam-hero{border-radius:16px}.exam-hero p{font-size:.88rem}.meta{grid-template-columns:minmax(0,1fr)}.guide-strip{grid-template-columns:minmax(0,1fr);gap:4px}.step{padding:13px}.step .grade-box{font-size:.72rem;padding-inline:6px}.step .num{width:33px;height:33px}.step-head h3{flex:1 1 55%}.question-jump{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.exam-nav .exam-btn{flex:1}}
+
+</style>
+<style id="gold-theme">
+
+/* ===== Royal Gold Theme ===== */
+:root{--ink:#2a2118;--muted:#6b5a43;--teal:#a87a1c;--jade:#8a6212;--teal-pale:#fbf3de;--gold:#d4a73a;--gold-d:#9a6f12;--gold-l:#f0d78a;--line:#e6d6ac;--sand:#14110c;--paper:#fffdf7;--navy:#17120a;--navy2:#2a2012}
+body{background:radial-gradient(1200px 600px at 50% -10%,#3a2c12 0,#1b150c 45%,#0f0c07 100%) fixed;color:var(--ink)}
+.sheet{padding-bottom:10px}
+.exam-hero{background:linear-gradient(135deg,#1a140a 0%,#33260f 55%,#1a140a 100%);border:1.5px solid var(--gold);box-shadow:0 0 0 5px #1a140a,0 0 0 6.5px rgba(212,167,58,.55),0 22px 50px rgba(0,0,0,.55);text-align:center;padding:clamp(22px,5vw,46px) clamp(16px,4vw,40px)}
+.exam-hero::before{color:#d4a73a;opacity:.09}
+.exam-hero::after{content:"";position:absolute;inset:9px;border:1px solid rgba(240,215,138,.35);border-radius:15px;pointer-events:none;z-index:-1}
+.brandline{color:var(--gold-l);letter-spacing:.3px}
+.teacher-label{background:linear-gradient(135deg,#f6e3a1,#c99a2e);color:#2a1d05;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.exam-hero h1{background:linear-gradient(180deg,#fff3c4 0%,#e3b94c 55%,#b8862a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:800;text-shadow:none;margin:16px 0 8px}
+.exam-hero h1::after{content:"";display:block;width:120px;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#e3b94c,transparent)}
+.exam-hero p{color:#f3e6bf}
+.hero-count{border:1px solid var(--gold);background:rgba(212,167,58,.14);color:#f6e3a1;padding:5px 16px}
+.hero-count b{color:#ffe08a}
+.setup,.step{background:linear-gradient(180deg,#fffefa,#fff9ea);border:1px solid var(--gold);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 4px #fffdf7,inset 0 0 0 5px rgba(212,167,58,.35)}
+.setup h2{color:var(--gold-d);position:relative;padding-bottom:10px}
+.setup h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,#d4a73a,#f0d78a)}
+.meta label{color:var(--gold-d);font-weight:800}
+.meta select,#studentName{border:1.5px solid #c9a24a;background:#fffdf6;color:var(--ink)}
+.meta select:focus,#studentName:focus{outline:3px solid rgba(212,167,58,.45);outline-offset:2px}
+.meta select:disabled{background:#f3ecd9;color:#85775a}
+.exam-btn{background:#fffdf6;color:#3a2a0c;border:1.5px solid #c9a24a;transition:transform .15s,box-shadow .2s,background .2s}
+.exam-btn:hover:not(:disabled){background:#fbf0d0;box-shadow:0 4px 12px rgba(168,122,28,.28)}
+.exam-btn:active:not(:disabled){transform:scale(.98)}
+.exam-btn.primary{background:linear-gradient(135deg,#f3d77c 0%,#d4a73a 50%,#a87a1c 100%);color:#241705;border-color:#8a6212;font-weight:800;box-shadow:0 5px 16px rgba(168,122,28,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.exam-btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#f8e196,#dcb24a,#b4851f)}
+.exam-btn:disabled,.exam-btn.primary:disabled{background:#eee6d2;border-color:#d9cba4;color:#9a8c6c;box-shadow:none}
+.exam-btn:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.self-btn:focus-visible{outline:3px solid rgba(212,167,58,.6)}
+.guide-strip{background:linear-gradient(135deg,#1a140a,#33260f);color:#f6e3a1;border:1px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.guide-strip b{color:#ffe08a}
+#progressText,.identityLine{color:#e8d49a}
+.mini-progress{background:rgba(255,255,255,.14)}
+.mini-progress span{background:linear-gradient(90deg,#b4851f,#f0d78a,#d4a73a);box-shadow:0 0 8px rgba(240,215,138,.6);transition:width .4s ease}
+.step h3{color:#2a1d08}
+.step .num{background:linear-gradient(135deg,#f3d77c,#b4851f);color:#241705;font-weight:800;border-radius:12px;box-shadow:0 3px 10px rgba(168,122,28,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.step .grade-box{background:#fbf3de;border:1px solid #e3c673;color:#7a5410;font-weight:700}
+.step.done-step{border-color:#b4851f;background:linear-gradient(180deg,#fffdf4,#fcf1cf)}
+.step.done-step .num{background:linear-gradient(135deg,#f8e196,#c99a2e)}
+.step.done-step .grade-box{background:#f3dc92;border-color:#c99a2e;color:#5f4009}
+.step .inst{color:#3b2e1a}
+.reference,.clip-box{background:#fbf5e3;border:1px solid #e3c673}
+.reference summary,.clip-box summary{color:#7a5410}
+.clip-box summary{background:#fbf0d0;border:1.5px solid #d4a73a;color:#6b4a0c}
+.exec-steps{background:#fdf6e0;border:1px solid #e3c673}
+.exec-steps b{color:var(--gold-d)}
+pre.code{background:linear-gradient(180deg,#1b150c,#120e07);color:#f3e6bf;border:1px solid #6b5224;border-inline-start:4px solid #d4a73a;box-shadow:inset 0 0 18px rgba(0,0,0,.4)}
+.code-answer label{color:var(--gold-d);font-weight:800}
+.code-answer textarea{background:#fffcf2;border:1.5px solid #c9a24a;color:#2a2118}
+.code-answer textarea:focus{outline:3px solid rgba(212,167,58,.5);border-color:#a87a1c}
+.step .self-btn{background:linear-gradient(135deg,#fff7de,#f6e3a1);color:#4a3308;border:1.5px solid #c99a2e;font-weight:800}
+.step .self-btn:hover{background:linear-gradient(135deg,#fdeeba,#efd176)}
+.self-btn .box{border-color:#a87a1c;color:#a87a1c}
+.self-btn[aria-pressed="true"]{background:linear-gradient(135deg,#e6bf5a,#a87a1c);color:#241705;border-color:#7a5410}
+.match-feedback{background:#fbf5e3;border-color:#e3c673;color:#5b4310}
+.match-feedback.ok{background:#f5ebb8;border-color:#b4851f;color:#4d3606}
+.match-feedback.near{background:#fff3cf;border-color:#d9a21b;color:#7a4e06}
+.match-feedback.bad{background:#fdebe6;border-color:#d99a8a;color:#8a2f1d}
+.notice{background:#fbf0d0;color:#5b4310;border:1px solid #e3c673}
+.question-jump .exam-btn{background:#fffdf6}
+.submit-final{letter-spacing:.3px}
+::selection{background:#e3b94c;color:#1a140a}
+/* summary / modal */
+.summary-card{background:#fffdf7;border:1.5px solid var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 4px #fffdf7,inset 0 0 0 5px rgba(212,167,58,.4)}
+#summaryModal{background:rgba(15,12,7,.82)}
+.summary-card th,.ps-table th{background:#fbf0d0;color:#5b4310}
+.summary-card th,.summary-card td,.ps-table th,.ps-table td{border-color:#d9c07a}
+.summary-card .ps-score{color:#5b4310;border-color:#c99a2e;background:linear-gradient(180deg,#fffaea,#f8ebbd)}
+.summary-card .ps-cell{border-color:#d9c07a}
+.summary-card .ps-cell.ok{background:#f5ebb8;border-color:#b4851f;color:#4d3606}
+.modal-actions button{background:linear-gradient(135deg,#f3d77c,#b4851f);border-color:#8a6212;color:#241705}
+.modal-actions button.secondary{background:#fffdf6;color:#5b4310;border-color:#c99a2e}
+#printSummary th{background:#fbf0d0;color:#5b4310}
+#printSummary .ps-score{color:#5b4310;border-color:#c99a2e}
+@media print{body{background:#fff}.setup,.step{box-shadow:none}}
+@media(max-width:600px){.exam-hero{box-shadow:0 0 0 3px #1a140a,0 0 0 4.5px rgba(212,167,58,.55),0 14px 30px rgba(0,0,0,.5)}}
+
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="exam-hero">
+    <div class="brandline"><span>التقنية الرقمية <bdi>1-1</bdi></span><span class="teacher-label">الاختبار العملي النهائي</span></div>
+    <h1>اختبار عملي نهائي الفصل الدراسي الأول 1448هـ</h1>
+    <p>الصف الأول الثانوي · إنشاء صفحات الويب بلغة <bdi>HTML</bdi></p>
+    <div class="hero-count"><b>٢٥</b> سؤالًا عمليًا من القسم الأول</div>
+  </header>
+  <section id="startPanel" class="setup" aria-labelledby="startTitle">
+    <h2 id="startTitle">بيانات الطالب</h2>
+    <p>اختر فصلك واكتب اسمك الكامل كما يظهر في كشف المدرسة.</p>
+    <form id="namedEntry" autocomplete="off"><p id="authStatus" role="status"></p><div class="meta">
+      <div><label for="studentClass">الفصل</label><select id="studentClass" required><option value="">اختر فصلك</option><option value="1">أول / ١</option><option value="2">أول / ٢</option><option value="3">أول / ٣</option><option value="4">أول / ٤</option><option value="5">أول / ٥</option><option value="6">أول / ٦</option><option value="7">أول / ٧</option><option value="8">أول / ٨</option><option value="9">أول / ٩</option><option value="10">أول / ١٠</option><option value="11">أول / ١١</option><option value="12">أول / ١٢</option><option value="13">أول / ١٣</option></select></div>
+    </div>
+    <div><label for="ownName">الاسم الكامل</label><input id="ownName" placeholder="اكتب اسمك الكامل" maxlength="128" required style="min-height:45px;width:min(100%,420px);font:inherit"></div><button id="startBtn" type="submit" class="exam-btn primary">ابدأ الاختبار</button></form>
+    <p class="notice">تأكد من كتابة اسمك واختيار فصلك الصحيح. سيظهر رقم الاستلام بعد حفظ الإجابات.</p>
+  </section>
+  <section id="workPanel" aria-label="أسئلة الاختبار" hidden>
+    <div class="guide-strip">
+      <div><b id="lessonLabel">إنشاء موقع إلكتروني بلغة HTML</b><div id="progressText" aria-live="polite"></div></div>
+      <div class="identityLine" id="identityLine"></div>
+      <div class="mini-progress" aria-hidden="true"><span id="fill"></span></div>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="privateQuestions"></div><div class="exam-nav"><button class="exam-btn" type="button" id="prevBtn">السابق</button><button class="exam-btn primary" type="button" id="nextBtn">التالي</button></div>
+  </section>
+  <section id="endPanel" class="setup" aria-labelledby="endTitle" hidden>
+    <h2 id="endTitle" tabindex="-1">مراجعة وتسليم الاختبار</h2>
+    <p id="doneSummary"></p>
+    <div class="question-jump" id="questionJump" aria-label="أسئلة بلا إجابة"></div>
+    <button type="button" id="submitBtn" class="exam-btn primary submit-final">تسليم الاختبار</button>
+    <p id="sendNotice" class="notice" role="status">سيظهر رقم الاستلام هنا بعد أن يحفظ الخادم إجاباتك.</p>
+    <div class="exam-nav"><button class="exam-btn" type="button" id="goBack">السابق</button></div>
+  </section>
+</main>
+
+
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id), ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+let cards=[],inputs=[]; const cls=$('studentClass'), start=$('startBtn'), work=$('workPanel'), end=$('endPanel');
+let i=0, identity=null, sent=false, sending=false, frozenAnswers=null;
+const endpoint="https://script.google.com/macros/s/AKfycbzpF6AWXDuz_sCOitEaGcUXTC6ZObAB5caSTe1uqgsEqeR0RNtIf3zy1IJm_HwqQe2PeQ/exec";
+async function examRequest(payload){
+ const response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+ if(!response.ok||response.type==='opaque')throw new Error('Unreadable response');
+ const result=await response.json(); if(!result||typeof result.ok!=='boolean')throw new Error('Invalid response'); return result;
+}
+
+const count=()=>inputs.filter(e=>e.value.trim()).length;
+function refresh(){const n=count();$('progressText').textContent=`أجبت عن ${ar(n)} من ٢٥ سؤالًا`; $('fill').style.width=(n*4)+'%';}
+function jump(n){i=Math.max(0,Math.min(24,n));cards.forEach((c,k)=>c.hidden=k!==i);work.hidden=false;end.hidden=true;$('startPanel').hidden=true;
+ $('identityLine').textContent=identity.name+' • '+cls.selectedOptions[0].textContent;$('lessonLabel').textContent=i<9?'الدرس الأول: إنشاء موقع إلكتروني بلغة HTML':i<19?'الدرس الثاني: بنية المحتوى':'الدرس الثالث: إنشاء نموذج بلغة HTML';
+ $('prevBtn').disabled=i===0;$('nextBtn').textContent=i===24?'المراجعة والتسليم':'التالي'; const title=cards[i].querySelector('h3');title.focus({preventScroll:true});title.scrollIntoView({block:'nearest'});refresh();}
+function review(){
+ const n=count();work.hidden=true;end.hidden=false;$('doneSummary').textContent=n===25?'أجبت عن الأسئلة كلها.':`أجبت عن ${ar(n)} من ٢٥ سؤالًا. اضغط رقم أي سؤال للعودة إليه.`;
+ $('questionJump').replaceChildren();inputs.forEach((e,k)=>{if(e.value.trim())return;const btn=document.createElement('button');btn.type='button';btn.className='exam-btn';btn.setAttribute('aria-label','العودة إلى السؤال '+ar(k+1));btn.textContent=ar(k+1);btn.addEventListener('click',()=>jump(k));$('questionJump').append(btn);});$('endTitle').focus();}
+function renderQuestions(rows){
+ if(!Array.isArray(rows)||rows.length!==25)return false;
+ const container=$('privateQuestions');container.replaceChildren();
+ const make=(tag,value,cls)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e;};
+ rows.forEach((q,k)=>{const id=k+1,card=make('article',null,'step'),head=make('header',null,'step-head'),num=make('span',ar(id),'num'),title=make('h3',q.title),prompt=make('p',q.prompt,'inst'),body=make('div',null,'code-answer'),label=make('label','اكتب الكود هنا'),inp=make('textarea');
+  card.dataset.step=String(id);card.hidden=k!==0;title.tabIndex=-1;head.append(num,title);card.append(head,prompt);
+  if(q.context)card.append(make('p',q.context,'offline-context'));
+  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);card.append(body);container.append(card);
+ });
+ cards=[...container.querySelectorAll('article')];inputs=cards.map(c=>c.querySelector('textarea'));return true;
+}
+$('namedEntry').addEventListener('submit',event=>{
+ event.preventDefault();if(identity||start.disabled)return;
+ const name=$('ownName').value.trim(), group=Number(cls.value), status=$('authStatus');
+ if(!group||name.trim().split(/\s+/).length<2){status.textContent='اختر فصلك واكتب اسمك الكامل.';return;}
+ start.disabled=true;status.textContent='جارٍ تحميل الأسئلة…';
+ const retry=()=>{start.disabled=false;status.textContent='تعذر فتح الاختبار. راجع بياناتك وحاول مرة أخرى.';};
+ examRequest({kind:'open',cls:group,name}).then(r=>{if(!r.ok||!renderQuestions(r.questions)){retry();return;}identity={cls:group,name,id:crypto.randomUUID()};jump(0);}).catch(retry);
+});
+$('prevBtn').addEventListener('click',()=>jump(i-1));$('nextBtn').addEventListener('click',()=>i===24?review():jump(i+1));$('goBack').addEventListener('click',()=>jump(i));
+$('submitBtn').addEventListener('click',()=>{
+ const status=$('sendNotice'),button=$('submitBtn');if(!identity||sent||sending)return;
+ if(!frozenAnswers){frozenAnswers=inputs.map(v=>v.value);$('goBack').disabled=true;$('questionJump').replaceChildren();}
+ sending=true;button.disabled=true;status.textContent='جارٍ حفظ الإجابات…';
+ const retry=()=>{sending=false;button.disabled=false;status.textContent='لم يصل تأكيد الحفظ. لا تغلق الصفحة. اضغط تسليم مرة أخرى لإعادة المحاولة بنفس الإجابات.';};
+ examRequest({kind:'submit',cls:identity.cls,name:identity.name,attempt:identity.id,answers:frozenAnswers}).then(r=>{
+  if(!r.ok){if(r.why==='invalid'){sending=false;frozenAnswers=null;button.disabled=false;$('goBack').disabled=false;status.textContent='تعذر حفظ هذه المحاولة. راجع الإجابات أو اطلب مساعدة المعلم.';return;}
+   if(r.why==='conflict'){sending=false;status.textContent='تعذر تأكيد هذه المحاولة. اطلب مساعدة المعلم قبل إغلاق الصفحة.';return;}retry();return;}
+  if(typeof r.id!=='string'||!/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(r.id)||typeof r.receivedAt!=='string'||!Number.isFinite(Date.parse(r.receivedAt))){retry();return;}
+  sent=true;sending=false;status.textContent='تم استلام الإجابات. رقم الاستلام: '+r.id+' · '+new Intl.DateTimeFormat('ar-SA',{calendar:'gregory',timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'medium'}).format(new Date(r.receivedAt));
+ }).catch(retry);
+});
+})();
+</script>
+</body>
+</html>
