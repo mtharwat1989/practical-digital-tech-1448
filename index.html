@@ -722,6 +722,13 @@ article.step{background:linear-gradient(150deg,rgba(26,38,91,.96),rgba(13,21,59,
 #questionJump .exam-btn:hover:not(:disabled){background:#304273;border-color:#d4af37;transform:none}
 #questionJump .exam-btn:focus-visible{outline:3px solid #fff1a9;outline-offset:2px}
 #questionJump{gap:8px}
+
+.code-answer .reference-check{display:block;margin:10px 0 0;min-height:44px;background:#1c2d63;color:#fff1b9;border:1px solid #d4af37}
+.code-answer .reference-check:hover:not(:disabled){background:#293d79;transform:none}
+.reference-check-help{margin:4px 0 0;font:700 13px/1.7 'Cairo',sans-serif;color:#dbe4ff}
+.reference-feedback{margin:8px 0 0;padding:9px 12px;font:750 15px/1.7 'Cairo',sans-serif;color:#fff2bd;background:#231d35;border:1px solid #d4af37;border-radius:10px}
+.reference-feedback:empty{display:none}
+.reference-feedback[data-state=ok]{background:#123529;color:#e0fff3;border-color:#5ccb9c}
 </style><style id="landing-viewport">/* The start screen fills the available viewport; normal scrolling remains available. */
 body:has(#startPanel:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 body:has(#startPanel:not([hidden])) .sheet{flex:1;display:grid;grid-template-rows:auto minmax(min-content,1fr);align-content:start;gap:14px;margin:16px auto}
@@ -817,6 +824,54 @@ function review(){work.querySelectorAll('details[open]').forEach(d=>d.open=false
  const n=count();work.hidden=true;end.hidden=false;$('doneSummary').textContent=n===25?'أجبت عن الأسئلة كلها.':`أجبت عن ${ar(n)} من ٢٥ سؤالًا. الأرقام أدناه للأسئلة التي لم تجب عنها. اضغط على رقم للعودة إلى السؤال.`;
  $('questionJump').replaceChildren();inputs.forEach((e,k)=>{if(e.value.trim())return;const btn=document.createElement('button');btn.type='button';btn.className='exam-btn';btn.setAttribute('aria-label','العودة إلى السؤال '+ar(k+1)+'، بلا إجابة');btn.textContent=ar(k+1);btn.addEventListener('click',()=>jump(k));$('questionJump').append(btn);});$('endTitle').focus();}
 const originalGuide=[{"steps":["أنشئ مجلداً للمشروع وملفاً جديداً باسم index.html","اكتب سطر نوع المستند في أول سطر كما هو تماماً","احفظ الملف"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم فتح الصفحة html","أضف lang=\"ar\" لتحديد اللغة العربية","أضف dir=\"rtl\" لاتجاه من اليمين لليسار"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["افتح قسم head","اكتب وسم meta وخاصية charset بقيمة UTF-8","تأكد أن العربية ستظهر صحيحة"],"note":"شرح إضافي وسم meta وخاصية charset=\"UTF-8\" لم يردا في الفيديو الأصلي، فأُضيف لهما شرح إضافي بمقطع كتابة جديد.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم title","اكتب عنوان صفحتك بين الوسمين","هذا العنوان يظهر في تبويب المتصفح"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["أغلق قسم head","افتح قسم body","كل ما يراه الزائر يُكتب بعد هذا السطر"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم h1","اكتب العنوان الرئيسي بين الوسمين","استخدم h1 مرة واحدة فقط"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم h2","اكتب عنوان قسم النبذة عنك","لاحظ أنه أصغر من العنوان الرئيسي"],"note":"شرح إضافي نص العنوان «نبذة عني» يختلف عن مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة السطر كما هو في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم p","اكتب فقرة التعريف كاملة","أغلق الفقرة في النهاية"],"note":"شرح إضافي نص الفقرة في السؤال أطول من مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة النص كاملاً.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم img وخاصية src باسم صورتك","أضف alt بنص يصف الصورة","أضف width=\"480\" لعرض الصورة"],"note":"شرح إضافي اسم ملف الصورة ونصها البديل في السؤال يختلفان عن مثال الفيديو، فأُضيف مقطع شرح إضافي بالسطر كما هو في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان الهوايات بوسم h2","افتح قائمة غير مرتبة بوسم ul","عناصرها ستظهر بنقاط"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب كل هواية داخل وسم li","كرر العنصر ثلاث مرات","أغلق القائمة بوسم ul"],"note":"شرح إضافي العنصر الثالث «كرة القدم» غير موجود في مثال الفيديو، فأُضيف مقطع شرح إضافي لكتابة إضافته قبل إغلاق القائمة.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان خطوات المشروع بوسم h2","افتح قائمة مرتبة بوسم ol","عناصرها ستظهر بأرقام"],"note":"شرح إضافي عنوان «خطوات تنفيذ المشروع» غير مكتوب في الفيديو، فأُضيف مقطع شرح إضافي لكتابة سطره قبل فتح القائمة المرتبة.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب كل خطوة داخل وسم li بالترتيب","كرر العنصر ثلاث مرات","أغلق القائمة بوسم ol"],"note":"شرح إضافي نصوص خطوات المشروع الثلاث تختلف عن مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة العناصر كما هي في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان جدول الحصص بوسم h2","افتح الجدول بوسم table","أضف border=\"1\" لإظهار الحدود"],"note":"شرح إضافي عنوان «جدول حصصي» يظهر في معاينة الفيديو دون كتابته، فأُضيف مقطع شرح إضافي لكتابة سطره.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ صف العناوين بوسم tr","اكتب ثلاث خلايا th: اليوم والمادة والحصة","أغلق الصف"],"note":"شرح إضافي عمود «الحصة» الثالث غير موجود في جدول الفيديو، فأُضيف مقطع شرح إضافي لكتابة صف العناوين بثلاث خلايا.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ صف بيانات بوسم tr","اكتب ثلاث خلايا td لحصة الأحد","أغلق الصف"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["أضف صف بيانات ثانياً لحصة الثلاثاء","تأكد أن خلاياه ثلاث كالصف الأول","أغلق الجدول بوسم table"],"note":"شرح إضافي صف بيانات يوم الثلاثاء وإغلاق الجدول بعده أُضيف لهما مقطع شرح إضافي، لأن الفيديو كتب صف بيانات واحداً.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ فقرة بوسم p","اكتب وسم a وخاصية href بعنوان الرابط كاملاً","اكتب نص الرابط ثم أغلق a والفقرة"],"note":"شرح إضافي عنوان الرابط الكامل في السؤال أطول من مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة العنوان كاملاً حرفاً حرفاً.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["عدّل سطر الرابط نفسه","أضف target=\"_blank\" بعد href","جرّب الرابط وتأكد أنه يفتح نافذة جديدة"],"note":"شرح إضافي تطبيق target=\"_blank\" على رابط السؤال نفسه أُضيف له مقطع شرح إضافي، لأن الفيديو طبّقه على رابط آخر.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان التواصل بوسم h2","افتح النموذج بوسم form","أضف action و method كما في الكود"],"note":"شرح إضافي عنوان «تواصل معي» يظهر في معاينة الفيديو دون كتابته، فأُضيف مقطع شرح إضافي لكتابة سطره قبل فتح النموذج.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب label واربطه بـ for=\"name\"","اكتب حقل input من نوع text","أضف id و name و required"],"note":"شرح إضافي خاصيتا name وrequired وتغليف الحقل بفقرة غير مكتوبة في الفيديو، فأُضيف مقطع شرح إضافي لكتابة السطر كاملاً كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب label واربطه بـ for=\"email\"","اكتب حقل input من نوع email","أضف id و name و required"],"note":"شرح إضافي خاصيتا name وrequired لحقل البريد أُضيف لهما مقطع شرح إضافي بكتابة السطر كاملاً كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب خيارين من نوع radio","اجعل لهما الاسم نفسه contact","حدد الافتراضي بـ checked"],"note":"شرح إضافي حقلا الاختيار الواحد radio غير مكتوبين في الفيديو، فأُضيف مقطع شرح إضافي كامل لكتابة الخيارين وشرح الاسم الموحد وchecked.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب مربع checkbox للاشتراك","اكتب label لمنطقة الرسالة","اكتب textarea مع rows و cols"],"note":"شرح إضافي مربع الاختيار checkbox وخصائص name وrows وcols لمنطقة النص غير مكتوبة في الفيديو، فأُضيف مقطع شرح إضافي لكتابتها كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب زر الإرسال submit","أغلق form ثم body ثم html","احفظ وافتح الصفحة في المتصفح وتحقق من كل شيء"],"note":"شرح إضافي تسلسل إغلاق النموذج والجسم والصفحة في نهاية الملف أُضيف له مقطع شرح إضافي، لأن الفيديو أغلقها في كتل منفصلة.","video":"▶ شاهد شرح هذه الخطوة"}], clipIndex=[["explanation-01 (2).bin",0,760007],["explanation-01 (2).bin",760008,859298],["explanation-01 (2).bin",859299,1271682],["explanation-01 (2).bin",1271683,1368213],["explanation-01 (2).bin",1368214,1445326],["explanation-02 (2).bin",0,528567],["explanation-02 (2).bin",528568,809314],["explanation-02 (2).bin",809315,1302602],["explanation-03 (2).bin",0,662081],["explanation-03 (2).bin",662082,1086196],["explanation-03 (2).bin",1086197,1525971],["explanation-03 (2).bin",1525972,1811345],["explanation-04 (2).bin",0,716002],["explanation-04 (2).bin",716003,1366872],["explanation-05 (2).bin",0,551765],["explanation-05 (2).bin",551766,723305],["explanation-05 (2).bin",723306,1291141],["explanation-06 (2).bin",0,1057619],["explanation-06 (2).bin",1057620,1834735],["explanation-07 (2).bin",0,683499],["explanation-07 (2).bin",683500,1337483],["explanation-08 (2).bin",0,667754],["explanation-09 (2).bin",0,1248826],["explanation-10 (2).bin",0,1314903],["explanation-11 (2).bin",0,808437]];
+/* Feedback compares text tokens with the visible reference. It does not run the student's HTML. */
+function referenceTokens(source){
+ const lex=/<!--[\s\S]*?-->|<!doctype[\t\n\f\r ]+html[\t\n\f\r ]*>|<\/?[a-z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+|</igy;
+ const out=[]; let part;
+ while((part=lex.exec(source))){
+  const x=part[0];
+  if(x.startsWith('<!--'))continue;
+  if(/^<!doctype/i.test(x)){out.push('doctype:html');continue;}
+  const tag=/^<(\/?)([a-z][\w:-]*)([\s\S]*)>$/i.exec(x);
+  if(!tag){if(x==='<')return null;out.push(...x.trim().split(/\s+/u).filter(Boolean).map(w=>'text:'+w.normalize('NFC')));continue;}
+  const [,close,rawName,tail]=tag,t=rawName.toLowerCase(),attrs=[];
+  if(close){if(tail.trim())return null;out.push('/'+t);continue;}
+  const src=tail, prop=/\s+([a-z_:][\w:.\-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=< >`]+)))?/iy, names=new Set();let i=0;
+  while(i<src.length){
+   const rest=src.slice(i);
+   if(!rest.trim())break;
+   if(/^\s*\/\s*$/.test(rest)&&/^(meta|img|input)$/.test(t))break;
+   prop.lastIndex=i; const a=prop.exec(src); if(!a)return null;i=prop.lastIndex;
+   const name=a[1].toLowerCase();if(names.has(name))return null;names.add(name);
+   let value=(a[2]??a[3]??a[4]??'').normalize('NFC');
+   if(/^(type|charset|dir|lang|target|method)$/.test(name))value=value.toLowerCase();
+   if(/^(checked|required)$/.test(name))value='';
+   attrs.push('@'+name+'='+value);
+  }
+  out.push('<'+t,...attrs.sort());
+ }
+ return out;
+}
+function checkReference(ref,source){
+ if(!source.trim())return {percent:0,state:'blank',hint:'اكتب الكود أولًا ثم اضغط «تحقّق من الإجابة».'};
+ const expected=referenceTokens(ref), entered=referenceTokens(source);
+ if(!entered)return {percent:0,state:'adjust',hint:'راجع كتابة الوسوم وعلامات الاقتباس، ثم تحقّق مرة أخرى.'};
+ if(!expected?.length)return {state:'unavailable',hint:'تعذّر إجراء المقارنة لهذا السؤال.'};
+ const dp=new Uint16Array(entered.length+1);
+ for(const token of expected){let prev=0;for(let j=1;j<dp.length;j++){const old=dp[j];dp[j]=token===entered[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=old;}}
+ const exact=expected.length===entered.length&&dp[entered.length]===expected.length;
+ const percent=exact?100:Math.min(99,Math.round(200*dp[entered.length]/(expected.length+entered.length)));
+ return {percent,state:exact?'ok':'adjust',hint:exact?'':'راجع الفرق بين كودك والكود المرجعي، ثم عدّل وحاول مرة أخرى.'};
+}
+function addReferenceFeedback(body,input,ref,make){
+ const button=make('button','تحقّق من الإجابة','exam-btn reference-check');button.type='button';
+ const status=make('p',null,'reference-feedback');status.id=input.id+'Feedback';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+ const help=make('p','المقارنة مع الكود المرجعي، وليست درجة السؤال. قد تختلف صياغة حل صحيح عن المرجع.','reference-check-help');help.id=input.id+'CheckHelp';button.setAttribute('aria-describedby',help.id);
+ button.addEventListener('click',()=>{const r=checkReference(ref,input.value);status.dataset.state=r.state;status.textContent=r.percent==null?r.hint:`نسبة المطابقة مع الكود المرجعي: ${ar(r.percent)}٪. ${r.state==='ok'?'مطابق.':r.state==='adjust'?'يحتاج تعديل.':''} ${r.hint}`.trim();button.textContent='أعد التحقّق من الإجابة';});
+ input.addEventListener('input',()=>{if(!status.dataset.state||status.dataset.state==='stale')return;status.dataset.state='stale';status.textContent='عدّلت إجابتك. اضغط «أعد التحقّق من الإجابة» لتحديث النسبة.';});
+ body.append(button,help,status);
+}
+
 function renderClip(parent,k,make){
  const card=make('details',null,'clip-box'),summary=make('summary',originalGuide[k].video),notice=make('p',''),vid=make('video');
  notice.setAttribute('role','status');vid.controls=true;vid.playsInline=true;vid.preload='none';vid.hidden=true;vid.setAttribute('aria-label','فيديو شرح السؤال '+(k+1));
@@ -854,7 +909,7 @@ function renderQuestions(rows){
   if([0,8,18,24].includes(k))instructions.append(make('p','التقييم على الكود الذي تكتبه هنا، من غير فحص وجود ملف الصورة أو فتح الصفحة في المتصفح.','grading-note'));
   card.append(instructions);renderClip(card,k,make);
   if(q.context)card.append(make('p',q.context,'offline-context'));
-  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);card.append(body);container.append(card);
+  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);addReferenceFeedback(body,inp,examReferenceCommands[k],make);card.append(body);container.append(card);
  });
  cards=[...container.querySelectorAll('article')];inputs=cards.map(c=>c.querySelector('textarea'));
  const map=$('liveQuestionMap');map.replaceChildren(...cards.map((_,k)=>{const b=make('button',ar(k+1),'pal-btn');b.type='button';b.setAttribute('aria-label','السؤال '+ar(k+1));b.addEventListener('click',()=>jump(k));return b;}));return true;
