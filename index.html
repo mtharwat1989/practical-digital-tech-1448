@@ -753,29 +753,47 @@ body:has(#startPanel:not([hidden])) .exam-hero{margin:0}
 .entry-tutorial{margin:8px 0 18px}.entry-tutorial button{max-width:100%;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;padding:8px 16px;min-height:47px;border-radius:12px;border:1px solid #ffe28b;background:#29314f;color:#fff4c4;box-shadow:0 0 0 2px #ffdb6844,0 0 16px #e6bc5b75;font:900 clamp(14px,2vw,17px)/1.35 Cairo,Tajawal,'Noto Sans Arabic',sans-serif;cursor:pointer}.entry-tutorial button:hover{background:#3d3a54;box-shadow:0 0 0 2px #ffe18b80,0 0 22px #e6bc5ba0}.entry-tutorial button:focus-visible,#closeEntryTutorial:focus-visible{outline:2px solid #fff5d2;outline-offset:4px}.entry-tutorial-time{font-size:12px;color:#ffe596;border-inline-start:1px solid #ffdf7869;padding-inline-start:10px;unicode-bidi:isolate;direction:ltr}.entry-tutorial svg{background:#ffe18a;color:#1e2341;border-radius:50%;flex:none}#entryTutorialDialog{inset:0;margin:auto;max-width:min(920px,calc(100vw - 26px));width:920px;max-height:min(94dvh,940px);overflow:auto;padding:clamp(10px,2vw,20px);box-sizing:border-box;border:1px solid #ecbf60;border-radius:16px;background:#111b43;color:#fff1c4;box-shadow:0 18px 70px #000a}#entryTutorialDialog::backdrop{background:#060a19e8}#entryTutorialDialog header{height:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;position:static;background:transparent}#entryTutorialDialog header h2{font-size:clamp(15px,2.7vw,23px);margin:0;color:#ffe38b}#closeEntryTutorial{min-height:42px;padding:5px 12px;border:1px solid #f1d17b90;border-radius:9px;background:#2e395a;color:#fff5d7;font:700 14px Cairo,sans-serif;cursor:pointer;flex:none}#entryTutorialVideo{width:100%;display:block;max-height:min(76dvh,680px);background:#060a1c;border-radius:10px;aspect-ratio:1440/924}#entryTutorialError{margin:10px 0 0;color:#ffe3df}@media(max-width:580px){.entry-tutorial{margin:7px 0 12px}.entry-tutorial button{min-height:42px;padding:7px 10px}}
 </style>
 <style id="entry-motion-style">
-.entry-tutorial{margin:14px 0 20px}
+.entry-tutorial{display:flex;justify-content:center;margin:18px 0 22px}
 .entry-tutorial #openEntryTutorial{
- width:min(100%,455px);min-height:64px;box-sizing:border-box;gap:10px 12px;padding:9px 17px;
+ position:relative;isolation:isolate;overflow:hidden;width:min(calc(100% - 28px),455px);
+ min-height:64px;box-sizing:border-box;gap:10px 12px;padding:9px 17px;
  border:2px solid #f9d471;border-radius:15px;
  background:linear-gradient(120deg,#222e58 0%,#3b3451 58%,#25315a 100%);color:#fff3c8;
- box-shadow:0 0 0 2px #ffe58b3d,0 0 15px #eac15a70;
+ box-shadow:0 0 0 4px #ffda6954,0 0 24px #f4bf567e,0 0 42px #f2aa463e;
  font-size:clamp(17px,2.4vw,23px);letter-spacing:0;line-height:1.22;
  transition:background-color .2s,transform .2s,border-color .2s;
- animation:entry-tutorial-halo 2.8s ease-in-out 4;
+ animation:entry-tutorial-halo 3.2s ease-in-out 3;
+}
+.entry-tutorial #openEntryTutorial::before{
+ content:"";position:absolute;inset:0 auto 0 -52%;width:46%;z-index:-1;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 9%,#ffdf8438 39%,#fff0afae 54%,#fbd87839 69%,transparent 93%);
+ transform:skewX(-19deg);animation:entry-tutorial-glint 3.2s ease-in-out 3;
 }
 @keyframes entry-tutorial-halo{
- 0%,100%{box-shadow:0 0 0 2px #ffe58b3d,0 0 15px #eac15a70}
- 50%{box-shadow:0 0 0 5px #ffd56765,0 0 16px #ffc85eb0,0 0 32px #ecad53aa}
+ 0%,16%,76%,100%{box-shadow:0 0 0 4px #ffda6954,0 0 24px #f4bf567e,0 0 42px #f2aa463e}
+ 39%{box-shadow:0 0 0 8px #ffdb737e,0 0 29px 3px #ffd568c9,0 0 65px 7px #f7ae545c;border-color:#fff0a8}
+}
+@keyframes entry-tutorial-glint{
+ 0%,18%{left:-52%;opacity:0}
+ 24%{opacity:.7}
+ 36%{opacity:.82}
+ 52%,100%{left:108%;opacity:0}
 }
 .entry-tutorial #openEntryTutorial svg{width:32px;height:32px;transition:transform .22s ease;box-shadow:0 0 9px #ffda7260}
 .entry-tutorial #openEntryTutorial .entry-tutorial-time{font-size:13px;white-space:nowrap}
 .entry-tutorial #openEntryTutorial:hover{background:linear-gradient(120deg,#313967,#50405c 58%,#2c365e);border-color:#ffe9a3;transform:translateY(-2px)}
 .entry-tutorial #openEntryTutorial:hover svg{transform:scale(1.1)}
 .entry-tutorial #openEntryTutorial:active{transform:translateY(0) scale(.99)}
+.entry-tutorial #openEntryTutorial:focus-visible{outline:2px solid #fff4be;outline-offset:4px}
 #startPanel :is(#studentClass,#ownName){transition:border-color .2s ease,box-shadow .2s ease}
 #startPanel :is(#studentClass,#ownName):focus-visible{outline:2px solid #ffe9a3;outline-offset:2px;box-shadow:0 0 11px #eac15a60}
-@media(max-width:580px){.entry-tutorial{margin:11px 0 15px}.entry-tutorial #openEntryTutorial{min-height:56px;gap:7px 9px;padding-inline:10px;font-size:clamp(16px,4.8vw,19px)}.entry-tutorial #openEntryTutorial svg{width:27px;height:27px}.entry-tutorial #openEntryTutorial .entry-tutorial-time{font-size:12px;padding-inline-start:8px}}
-@media(prefers-reduced-motion:reduce){.entry-tutorial #openEntryTutorial,.entry-tutorial #openEntryTutorial svg{animation:none;transition:none;transform:none}}
+@media(max-width:580px){
+ .entry-tutorial{margin:14px 0 18px}
+ .entry-tutorial #openEntryTutorial{width:100%;min-height:70px;gap:7px 9px;padding:10px 8px;font-size:clamp(19px,5.5vw,24px)}
+ .entry-tutorial #openEntryTutorial svg{width:36px;height:36px}
+ .entry-tutorial #openEntryTutorial .entry-tutorial-time{font-size:12px;padding-inline-start:8px}
+}
+@media(prefers-reduced-motion:reduce){.entry-tutorial #openEntryTutorial,.entry-tutorial #openEntryTutorial::before,.entry-tutorial #openEntryTutorial svg{animation:none;transition:none;transform:none}}
 </style>
 </head>
 <body><div class="net-ambient" aria-hidden="true"><span class="blob one"></span><span class="blob two"></span></div><div class="net-shell"><div class="net-shell-inner"><span class="net-brand"><span class="net-symbol" aria-hidden="true">&lt;/&gt;</span>منصة الاختبار العملي</span><span class="net-course">الصف الأول الثانوي · تقنية رقمية 1-1</span></div></div>
