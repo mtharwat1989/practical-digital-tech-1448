@@ -732,6 +732,7 @@ article.step{background:linear-gradient(150deg,rgba(26,38,91,.96),rgba(13,21,59,
 .reference-check-help{margin:4px 0 0;font:700 13px/1.7 'Cairo',sans-serif;color:#dbe4ff}
 .reference-feedback{margin:8px 0 0;padding:9px 12px;font:750 15px/1.7 'Cairo',sans-serif;color:#fff2bd;background:#231d35;border:1px solid #d4af37;border-radius:10px}
 .reference-feedback:empty{display:none}
+.exam-specific-hint{display:block;margin-top:7px;padding:7px 10px;border-inline-start:3px solid #ff9cbe;border-radius:5px;color:#ffe1ec;background:#3b1e35;overflow-wrap:anywhere;text-align:start}
 .reference-feedback[data-state=ok]{background:#123529;color:#e0fff3;border-color:#5ccb9c}
 </style><style id="landing-viewport">/* The start screen fills the available viewport; normal scrolling remains available. */
 body:has(#startPanel:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
@@ -893,7 +894,7 @@ function review(){work.querySelectorAll('details[open]').forEach(d=>d.open=false
 const originalGuide=[{"steps":["أنشئ مجلداً للمشروع وملفاً جديداً باسم index.html","اكتب سطر نوع المستند في أول سطر كما هو تماماً","احفظ الملف"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم فتح الصفحة html","أضف lang=\"ar\" لتحديد اللغة العربية","أضف dir=\"rtl\" لاتجاه من اليمين لليسار"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["افتح قسم head","اكتب وسم meta وخاصية charset بقيمة UTF-8","تأكد أن العربية ستظهر صحيحة"],"note":"شرح إضافي وسم meta وخاصية charset=\"UTF-8\" لم يردا في الفيديو الأصلي، فأُضيف لهما شرح إضافي بمقطع كتابة جديد.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم title","اكتب عنوان صفحتك بين الوسمين","هذا العنوان يظهر في تبويب المتصفح"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["أغلق قسم head","افتح قسم body","كل ما يراه الزائر يُكتب بعد هذا السطر"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم h1","اكتب العنوان الرئيسي بين الوسمين","استخدم h1 مرة واحدة فقط"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم h2","اكتب عنوان قسم النبذة عنك","لاحظ أنه أصغر من العنوان الرئيسي"],"note":"شرح إضافي نص العنوان «نبذة عني» يختلف عن مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة السطر كما هو في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم p","اكتب فقرة التعريف كاملة","أغلق الفقرة في النهاية"],"note":"استخدم نص الفقرة الظاهر في الكود المرجعي؛ قد تختلف صياغته عن المقطع.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب وسم img وخاصية src باسم صورتك","أضف alt بنص يصف الصورة","أضف width=\"480\" لعرض الصورة"],"note":"شرح إضافي اسم ملف الصورة ونصها البديل في السؤال يختلفان عن مثال الفيديو، فأُضيف مقطع شرح إضافي بالسطر كما هو في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان الهوايات بوسم h2","افتح قائمة غير مرتبة بوسم ul","عناصرها ستظهر بنقاط"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب كل هواية داخل وسم li","كرر العنصر ثلاث مرات","أغلق القائمة بوسم ul"],"note":"شرح إضافي العنصر الثالث «كرة القدم» غير موجود في مثال الفيديو، فأُضيف مقطع شرح إضافي لكتابة إضافته قبل إغلاق القائمة.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان خطوات المشروع بوسم h2","افتح قائمة مرتبة بوسم ol","عناصرها ستظهر بأرقام"],"note":"شرح إضافي عنوان «خطوات تنفيذ المشروع» غير مكتوب في الفيديو، فأُضيف مقطع شرح إضافي لكتابة سطره قبل فتح القائمة المرتبة.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب كل خطوة داخل وسم li بالترتيب","كرر العنصر ثلاث مرات","أغلق القائمة بوسم ol"],"note":"شرح إضافي نصوص خطوات المشروع الثلاث تختلف عن مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة العناصر كما هي في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان جدول الحصص بوسم h2","افتح الجدول بوسم table","أضف border=\"1\" لإظهار الحدود"],"note":"شرح إضافي عنوان «جدول حصصي» يظهر في معاينة الفيديو دون كتابته، فأُضيف مقطع شرح إضافي لكتابة سطره.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ صف العناوين بوسم tr","اكتب ثلاث خلايا th: اليوم والمادة والحصة","أغلق الصف"],"note":"شرح إضافي عمود «الحصة» الثالث غير موجود في جدول الفيديو، فأُضيف مقطع شرح إضافي لكتابة صف العناوين بثلاث خلايا.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ صف بيانات بوسم tr","اكتب ثلاث خلايا td لحصة الأحد","أغلق الصف"],"note":"","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["أضف صف بيانات ثانياً لحصة الثلاثاء","تأكد أن خلاياه ثلاث كالصف الأول","أغلق الجدول بوسم table"],"note":"شرح إضافي صف بيانات يوم الثلاثاء وإغلاق الجدول بعده أُضيف لهما مقطع شرح إضافي، لأن الفيديو كتب صف بيانات واحداً.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["ابدأ فقرة بوسم p","اكتب وسم a وخاصية href بعنوان الرابط كاملاً","اكتب نص الرابط ثم أغلق a والفقرة"],"note":"شرح إضافي عنوان الرابط الكامل في السؤال أطول من مثال الفيديو، فأُضيف مقطع شرح إضافي بكتابة العنوان كاملاً حرفاً حرفاً.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["عدّل سطر الرابط نفسه","أضف target=\"_blank\" بعد href","جرّب الرابط وتأكد أنه يفتح نافذة جديدة"],"note":"شرح إضافي تطبيق target=\"_blank\" على رابط السؤال نفسه أُضيف له مقطع شرح إضافي، لأن الفيديو طبّقه على رابط آخر.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب عنوان التواصل بوسم h2","افتح النموذج بوسم form","أضف action و method كما في الكود"],"note":"شرح إضافي عنوان «تواصل معي» يظهر في معاينة الفيديو دون كتابته، فأُضيف مقطع شرح إضافي لكتابة سطره قبل فتح النموذج.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب label واربطه بـ for=\"name\"","اكتب حقل input من نوع text","أضف id و name و required"],"note":"شرح إضافي خاصيتا name وrequired وتغليف الحقل بفقرة غير مكتوبة في الفيديو، فأُضيف مقطع شرح إضافي لكتابة السطر كاملاً كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب label واربطه بـ for=\"email\"","اكتب حقل input من نوع email","أضف id و name و required"],"note":"شرح إضافي خاصيتا name وrequired لحقل البريد أُضيف لهما مقطع شرح إضافي بكتابة السطر كاملاً كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب خيارين من نوع radio","اجعل لهما الاسم نفسه contact","حدد الافتراضي بـ checked"],"note":"شرح إضافي حقلا الاختيار الواحد radio غير مكتوبين في الفيديو، فأُضيف مقطع شرح إضافي كامل لكتابة الخيارين وشرح الاسم الموحد وchecked.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب مربع checkbox للاشتراك","اكتب label لمنطقة الرسالة","اكتب textarea مع rows و cols"],"note":"شرح إضافي مربع الاختيار checkbox وخصائص name وrows وcols لمنطقة النص غير مكتوبة في الفيديو، فأُضيف مقطع شرح إضافي لكتابتها كما في السؤال.","video":"▶ شاهد شرح هذه الخطوة"},{"steps":["اكتب زر الإرسال submit","أغلق form ثم body ثم html","احفظ وافتح الصفحة في المتصفح وتحقق من كل شيء"],"note":"شرح إضافي تسلسل إغلاق النموذج والجسم والصفحة في نهاية الملف أُضيف له مقطع شرح إضافي، لأن الفيديو أغلقها في كتل منفصلة.","video":"▶ شاهد شرح هذه الخطوة"}], clipIndex=[["explanation-01 (2).bin",0,760007],["explanation-01 (2).bin",760008,859298],["explanation-01 (2).bin",859299,1271682],["explanation-01 (2).bin",1271683,1368213],["explanation-01 (2).bin",1368214,1445326],["explanation-02 (2).bin",0,528567],["explanation-02 (2).bin",528568,809314],["explanation-02 (2).bin",809315,1302602],["explanation-03 (2).bin",0,662081],["explanation-03 (2).bin",662082,1086196],["explanation-03 (2).bin",1086197,1525971],["explanation-03 (2).bin",1525972,1811345],["explanation-04 (2).bin",0,716002],["explanation-04 (2).bin",716003,1366872],["explanation-05 (2).bin",0,551765],["explanation-05 (2).bin",551766,723305],["explanation-05 (2).bin",723306,1291141],["explanation-06 (2).bin",0,1057619],["explanation-06 (2).bin",1057620,1834735],["explanation-07 (2).bin",0,683499],["explanation-07 (2).bin",683500,1337483],["explanation-08 (2).bin",0,667754],["explanation-09 (2).bin",0,1248826],["explanation-10 (2).bin",0,1314903],["explanation-11 (2).bin",0,808437]];
 /* Feedback compares text tokens with the visible reference. It does not run the student's HTML. */
 function examArabicText(s){return s.normalize('NFC').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[ء\u0654\u0655]/g,'').replace(/\p{M}/gu,m=>/\p{Script_Extensions=Arabic}/u.test(m)?'':m).replace(/ة/g,'ه').replace(/(\p{L})ت(?=$|[^\p{L}\p{M}])/gu,'$1ه');}
-function referenceTokens(source){
+function referenceTokens(source,rawWords){
  const lex=/<!--[\s\S]*?-->|<!doctype[\t\n\f\r ]+html[\t\n\f\r ]*>|<\/?[a-z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+|</igy;
  const out=[]; let part;
  while((part=lex.exec(source))){
@@ -901,7 +902,7 @@ function referenceTokens(source){
   if(x.startsWith('<!--'))continue;
   if(/^<!doctype/i.test(x)){out.push('doctype:html');continue;}
   const tag=/^<(\/?)([a-z][\w:-]*)([\s\S]*)>$/i.exec(x);
-  if(!tag){if(x==='<')return null;out.push(...x.trim().split(/\s+/u).filter(Boolean).map(w=>'text:'+examArabicText(w)));continue;}
+  if(!tag){if(x==='<')return null;for(const w of x.trim().split(/\s+/u).filter(Boolean)){if(rawWords)rawWords[out.length]=w;out.push('text:'+examArabicText(w));}continue;}
   const [,close,rawName,tail]=tag,t=rawName.toLowerCase(),attrs=[];
   if(close){if(tail.trim())return null;out.push('/'+t);continue;}
   const src=tail, prop=/\s+([a-z_:][\w:.\-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=< >`]+)))?/iy, names=new Set();let i=0;
@@ -1018,6 +1019,30 @@ function referenceDifferenceHint(ref,source){
  return '';
 }
 
+// Pinpoint a single text edit without guessing when several words differ.
+function examExactWordHint(ref,source){
+ const a=[],b=[],expected=referenceTokens(ref,a),entered=referenceTokens(source,b);
+ if(!expected||!entered)return '';
+ const label=s=>'«\u2068'+s+'\u2069»';
+ let i=0;while(i<expected.length&&i<entered.length&&expected[i]===entered[i])i++;
+ if(i===expected.length&&i===entered.length)return '';
+ const tail=(x,y,dx,dy)=>x.slice(i+dx).join('\0')===y.slice(i+dy).join('\0');
+ if(a[i]&&b[i]&&tail(expected,entered,1,1))return 'في النص: كتبت '+label(b[i])+' والمطلوب '+label(a[i])+'.';
+ if(a[i]&&tail(expected,entered,1,0))return 'الكلمة '+label(a[i])+' ناقصة'+(a[i-1]?' بعد '+label(a[i-1]):a[i+1]?' قبل '+label(a[i+1]):'')+'.';
+ if(b[i]&&tail(expected,entered,0,1))return 'الكلمة '+label(b[i])+' زائدة'+(b[i-1]?' بعد '+label(b[i-1]):b[i+1]?' قبل '+label(b[i+1]):'')+'.';
+ if(a[i]&&b[i]&&a[i+1]&&b[i+1]&&expected[i]===entered[i+1]&&expected[i+1]===entered[i]&&tail(expected,entered,2,2))return 'ترتيب الكلمتين: اكتب '+label(a[i])+' قبل '+label(a[i+1])+'.';
+ return '';
+}
+function examMissingAngleHint(ref,source){
+ if(referenceTokens(source))return '';
+ // Only suggest the exact character when that single insertion makes the whole answer match.
+ for(const m of source.matchAll(/<([a-z][a-z0-9]*)(?=[\p{Script=Arabic}])/giu)){
+  const i=m.index+m[0].length;
+  if(checkReference(ref,source.slice(0,i)+'>'+source.slice(i)).percent===100)return 'علامة «\u2066>\u2069» ناقصة بعد «\u2066'+m[0]+'\u2069» مباشرةً.';
+ }
+ return '';
+}
+
 function configureTypingOnly(input,body,make){
  const note=make('p','اكتب الكود يدويًا. اللصق والسحب غير متاحين في خانة الإجابة.','reference-check-help');
  note.id=input.id+'Typing';input.setAttribute('aria-describedby',note.id);input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','off');
@@ -1027,13 +1052,29 @@ function configureTypingOnly(input,body,make){
  body.append(note);
 }
 
+const EXAM_Q8_PUNCTUATED="  <p>في مادة التقنية الرقمية: هذه أول صفحة أبنيها.</p>";
 const EXAM_Q8_PRIOR="  <p>هذه أول صفحة أبنيها بلغة HTML في مادة التقنية الرقمية.</p>";
 const EXAM_Q13_PRIOR="    <li>إنشاء مجلد المشروع</li>\n    <li>كتابة الكود في Visual Studio Code</li>\n    <li>فتح الصفحة في المتصفح والتأكد منها</li>\n  </ol>";
-function addReferenceFeedback(body,input,ref,make,prior){
+function addReferenceFeedback(body,input,ref,make,alternates=[]){
  const button=make('button','تحقّق من الإجابة','exam-btn reference-check');button.type='button';
  const status=make('p',null,'reference-feedback');status.id=input.id+'Feedback';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
  const help=make('p','المقارنة مع الكود المرجعي، وليست درجة السؤال. قد تختلف صياغة حل صحيح عن المرجع.','reference-check-help');help.id=input.id+'CheckHelp';button.setAttribute('aria-describedby',help.id);
- button.addEventListener('click',()=>{const current=checkReference(ref,input.value),previous=prior?checkReference(prior,input.value):null,r=previous?.percent>current.percent?previous:current;const chosen=r===previous?prior:ref,details=r.state==='adjust'?(codeLookalikeHint(chosen,input.value)||referenceDifferenceHint(chosen,input.value)):'';const hint=details?details+' يُرجى تعديل الجزء المشار إليه ثم إعادة التحقّق.':r.hint;status.dataset.state=r.state;status.textContent=r.percent==null?r.hint:`نسبة المطابقة مع الكود المرجعي: ${ar(r.percent)}٪. ${r.state==='ok'?'مطابق.':r.state==='adjust'?'يحتاج تعديل.':''} ${hint}`.trim();button.textContent='أعد التحقّق من الإجابة';});
+ button.addEventListener('click',()=>{
+  const candidates=[ref,...alternates].map(code=>({code,result:checkReference(code,input.value)}));
+  const best=candidates.reduce((a,b)=>(b.result.percent??-1)>(a.result.percent??-1)?b:a),r=best.result;
+  status.dataset.state=r.state;
+  if(r.percent==null)status.textContent=r.hint;
+  else{
+   const prefix=`نسبة المطابقة مع الكود المرجعي: ${ar(r.percent)}٪. `;
+   if(r.state!=='adjust')status.textContent=(prefix+(r.state==='ok'?'مطابق.':r.hint)).trim();
+   else{
+    const chosen=best.code,details=examMissingAngleHint(chosen,input.value)||codeLookalikeHint(chosen,input.value)||examExactWordHint(chosen,input.value)||referenceDifferenceHint(chosen,input.value);
+    const tip=make('span',details||r.hint,'exam-specific-hint');
+    status.replaceChildren(prefix+'يحتاج تعديل. ',tip);
+   }
+  }
+  button.textContent='أعد التحقّق من الإجابة';
+ });
  input.addEventListener('input',()=>{if(!status.dataset.state||status.dataset.state==='stale')return;status.dataset.state='stale';status.textContent='عدّلت إجابتك. اضغط «أعد التحقّق من الإجابة» لتحديث النسبة.';});
  body.append(button,help,status);
 }
@@ -1055,7 +1096,7 @@ function renderClip(parent,k,make){
   finally{busy=false;}
  });
 }
-const examReferenceCommands=["\u003c!DOCTYPE html\u003e", "\u003chtml lang=\"ar\" dir=\"rtl\"\u003e", "\u003chead\u003e\n  \u003cmeta charset=\"UTF-8\"\u003e", "  \u003ctitle\u003eصفحتي الأولى\u003c/title\u003e", "\u003c/head\u003e\n\u003cbody\u003e", "  \u003ch1\u003eأهلًا بكم في صفحتي\u003c/h1\u003e", "  \u003ch2\u003eنبذة عني\u003c/h2\u003e", "  \u003cp\u003eفي مادة التقنية الرقمية: هذه أول صفحة أبنيها.\u003c/p\u003e", "  \u003cimg src=\"my-image.jpg\"\n       alt=\"صورة من مدرستي\"\n       width=\"480\"\u003e", "  \u003ch2\u003eهواياتي\u003c/h2\u003e\n  \u003cul\u003e", "    \u003cli\u003eالبرمجة\u003c/li\u003e\n    \u003cli\u003eالقراءة\u003c/li\u003e\n    \u003cli\u003eكرة القدم\u003c/li\u003e\n  \u003c/ul\u003e", "  \u003ch2\u003eخطوات تنفيذ المشروع\u003c/h2\u003e\n  \u003col\u003e", "    \u003cli\u003eإنشاء مجلد المشروع\u003c/li\u003e\n    \u003cli\u003eكتابة الكود في فيجوال ستوديو كود\u003c/li\u003e\n    \u003cli\u003eفتح الصفحة في المتصفح والتأكد منها\u003c/li\u003e\n  \u003c/ol\u003e", "  \u003ch2\u003eجدول حصصي\u003c/h2\u003e\n  \u003ctable border=\"1\"\u003e", "    \u003ctr\u003e\u003cth\u003eاليوم\u003c/th\u003e\u003cth\u003eالمادة\u003c/th\u003e\u003cth\u003eالحصة\u003c/th\u003e\u003c/tr\u003e", "    \u003ctr\u003e\u003ctd\u003eالأحد\u003c/td\u003e\u003ctd\u003eالتقنية الرقمية\u003c/td\u003e\u003ctd\u003eالأولى\u003c/td\u003e\u003c/tr\u003e", "    \u003ctr\u003e\u003ctd\u003eالثلاثاء\u003c/td\u003e\u003ctd\u003eالرياضيات\u003c/td\u003e\u003ctd\u003eالثانية\u003c/td\u003e\u003c/tr\u003e\n  \u003c/table\u003e", "  \u003cp\u003eتعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\"\u003eتوثيق HTML في MDN\u003c/a\u003e\n  \u003c/p\u003e", "  \u003cp\u003eتعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\" target=\"_blank\"\u003eتوثيق HTML في MDN\u003c/a\u003e\n  \u003c/p\u003e", "  \u003ch2\u003eتواصل معي\u003c/h2\u003e\n  \u003cform action=\"#\" method=\"post\"\u003e", "    \u003cp\u003e\u003clabel for=\"name\"\u003eالاسم:\u003c/label\u003e\u003cbr\u003e\n    \u003cinput type=\"text\" id=\"name\" name=\"name\" required\u003e\u003c/p\u003e", "    \u003cp\u003e\u003clabel for=\"email\"\u003eالبريد الإلكتروني:\u003c/label\u003e\u003cbr\u003e\n    \u003cinput type=\"email\" id=\"email\" name=\"email\" required\u003e\u003c/p\u003e", "    \u003cp\u003eطريقة التواصل المفضلة:\u003cbr\u003e\n      \u003clabel\u003e\u003cinput type=\"radio\" name=\"contact\" value=\"email\" checked\u003e البريد\u003c/label\u003e\n      \u003clabel\u003e\u003cinput type=\"radio\" name=\"contact\" value=\"phone\"\u003e الهاتف\u003c/label\u003e\u003c/p\u003e", "    \u003cp\u003e\u003clabel\u003e\u003cinput type=\"checkbox\" name=\"subscribe\" value=\"yes\"\u003e اشترك في النشرة البريدية\u003c/label\u003e\u003c/p\u003e\n    \u003cp\u003e\u003clabel for=\"message\"\u003eرسالتك:\u003c/label\u003e\u003cbr\u003e\n    \u003ctextarea id=\"message\" name=\"message\" rows=\"4\" cols=\"40\"\u003e\u003c/textarea\u003e\u003c/p\u003e", "    \u003cinput type=\"submit\" value=\"إرسال\"\u003e\n  \u003c/form\u003e\n\u003c/body\u003e\n\u003c/html\u003e"];
+const examReferenceCommands=["\u003c!DOCTYPE html>", "\u003chtml lang=\"ar\" dir=\"rtl\">", "\u003chead>\n  \u003cmeta charset=\"UTF-8\">", "  \u003ctitle>صفحتي الأولى\u003c/title>", "\u003c/head>\n\u003cbody>", "  \u003ch1>أهلًا بكم في صفحتي\u003c/h1>", "  \u003ch2>نبذة عني\u003c/h2>", "  \u003cp>في مادة التقنية الرقمية هذه أول صفحة أبنيها\u003c/p>", "  \u003cimg src=\"my-image.jpg\"\n       alt=\"صورة من مدرستي\"\n       width=\"480\">", "  \u003ch2>هواياتي\u003c/h2>\n  \u003cul>", "    \u003cli>البرمجة\u003c/li>\n    \u003cli>القراءة\u003c/li>\n    \u003cli>كرة القدم\u003c/li>\n  \u003c/ul>", "  \u003ch2>خطوات تنفيذ المشروع\u003c/h2>\n  \u003col>", "    \u003cli>إنشاء مجلد المشروع\u003c/li>\n    \u003cli>كتابة الكود في فيجوال ستوديو كود\u003c/li>\n    \u003cli>فتح الصفحة في المتصفح والتأكد منها\u003c/li>\n  \u003c/ol>", "  \u003ch2>جدول حصصي\u003c/h2>\n  \u003ctable border=\"1\">", "    \u003ctr>\u003cth>اليوم\u003c/th>\u003cth>المادة\u003c/th>\u003cth>الحصة\u003c/th>\u003c/tr>", "    \u003ctr>\u003ctd>الأحد\u003c/td>\u003ctd>التقنية الرقمية\u003c/td>\u003ctd>الأولى\u003c/td>\u003c/tr>", "    \u003ctr>\u003ctd>الثلاثاء\u003c/td>\u003ctd>الرياضيات\u003c/td>\u003ctd>الثانية\u003c/td>\u003c/tr>\n  \u003c/table>", "  \u003cp>تعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\">توثيق HTML في MDN\u003c/a>\n  \u003c/p>", "  \u003cp>تعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\" target=\"_blank\">توثيق HTML في MDN\u003c/a>\n  \u003c/p>", "  \u003ch2>تواصل معي\u003c/h2>\n  \u003cform action=\"#\" method=\"post\">", "    \u003cp>\u003clabel for=\"name\">الاسم:\u003c/label>\u003cbr>\n    \u003cinput type=\"text\" id=\"name\" name=\"name\" required>\u003c/p>", "    \u003cp>\u003clabel for=\"email\">البريد الإلكتروني:\u003c/label>\u003cbr>\n    \u003cinput type=\"email\" id=\"email\" name=\"email\" required>\u003c/p>", "    \u003cp>طريقة التواصل المفضلة:\u003cbr>\n      \u003clabel>\u003cinput type=\"radio\" name=\"contact\" value=\"email\" checked> البريد\u003c/label>\n      \u003clabel>\u003cinput type=\"radio\" name=\"contact\" value=\"phone\"> الهاتف\u003c/label>\u003c/p>", "    \u003cp>\u003clabel>\u003cinput type=\"checkbox\" name=\"subscribe\" value=\"yes\"> اشترك في النشرة البريدية\u003c/label>\u003c/p>\n    \u003cp>\u003clabel for=\"message\">رسالتك:\u003c/label>\u003cbr>\n    \u003ctextarea id=\"message\" name=\"message\" rows=\"4\" cols=\"40\">\u003c/textarea>\u003c/p>", "    \u003cinput type=\"submit\" value=\"إرسال\">\n  \u003c/form>\n\u003c/body>\n\u003c/html>"];
 // Display isolation only. Do not insert direction controls into the HTML source or answers.
 const examArabicRun=/\p{Script=Arabic}/u;
 function examDisplayRun(parent,text,dir){
@@ -1117,7 +1158,7 @@ function renderQuestions(rows){
   card.append(instructions);renderClip(card,k,make);
   if(q.context)card.append(make('p',q.context,'offline-context'));
   card.querySelectorAll('h3,.inst,.exec-steps li,.supp-note,.grading-note,.offline-context').forEach(examDisplayProse);
-  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);configureTypingOnly(inp,body,make);addReferenceFeedback(body,inp,examReferenceCommands[k],make,k===7?EXAM_Q8_PRIOR:k===12?EXAM_Q13_PRIOR:null);card.append(body);container.append(card);
+  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);configureTypingOnly(inp,body,make);addReferenceFeedback(body,inp,examReferenceCommands[k],make,k===7?[EXAM_Q8_PUNCTUATED,EXAM_Q8_PRIOR]:k===12?[EXAM_Q13_PRIOR]:[]);card.append(body);container.append(card);
  });
  cards=[...container.querySelectorAll('article')];inputs=cards.map(c=>c.querySelector('textarea'));
  const map=$('liveQuestionMap');map.replaceChildren(...cards.map((_,k)=>{const b=make('button',ar(k+1),'pal-btn');b.type='button';b.setAttribute('aria-label','السؤال '+ar(k+1));b.addEventListener('click',()=>jump(k));return b;}));return true;
