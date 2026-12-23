@@ -956,6 +956,67 @@ function codeLookalikeHint(ref,source){
  }
  return found.join(' ');
 }
+function referenceDifferenceHint(ref,source){
+ const expected=referenceTokens(ref),entered=referenceTokens(source);
+ if(!expected||!entered)return '';
+ const literal=s=>'«\u2066'+s+'\u2069»', opening=t=>t.startsWith('<'), closing=t=>t.startsWith('/'), prop=t=>t.startsWith('@'), text=t=>t.startsWith('text:'), propName=t=>t.slice(1,t.indexOf('='));
+ const tag=t=>literal(opening(t)?t+'>':closing(t)?'<'+t+'>':t);
+ const first=expected.findIndex((t,i)=>t!==entered[i]);
+ const prefix=first<0?expected.length:first;
+ const owner=(list,i)=>{while(i>0&&prop(list[i-1]))i--;return i>0&&opening(list[i-1])?list[i-1]:'';};
+ // One omission or insertion, with identical surrounding tokens.
+ if(Math.abs(expected.length-entered.length)===1){
+  const missing=expected.length>entered.length,long=missing?expected:entered,short=missing?entered:expected;
+  const i=Math.min(prefix,short.length),t=long[i];
+  if(short.slice(i).every((v,j)=>v===long[i+j+1])){
+   const word=missing?'ناقص':'زائد';
+   if(t==='doctype:html')return 'تعريف نوع المستند '+word+' مقارنةً بالمرجع.';
+   if(closing(t))return 'وسم الإغلاق '+tag(t)+' '+word+' مقارنةً بالمرجع.';
+   if(opening(t))return 'وسم '+tag(t)+' '+word+' مقارنةً بالمرجع.';
+   if(prop(t)){const o=owner(long,i);if(o)return 'الخاصية '+literal(propName(t))+' في الوسم '+tag(o)+(missing?' ناقصة':' زائدة')+' مقارنةً بالمرجع.';}
+  }
+ }
+ if(expected.length===entered.length&&prefix<expected.length){
+  const a=expected[prefix],b=entered[prefix];
+  if(expected.slice(prefix+1).every((t,i)=>t===entered[prefix+i+1])){
+   if(closing(a)&&closing(b))return 'وسم الإغلاق مختلف: كتبت '+tag(b)+' والمطلوب '+tag(a)+'.';
+   if(opening(a)&&opening(b))return 'الوسم مختلف: كتبت '+tag(b)+' والمطلوب '+tag(a)+'.';
+  }
+  const sorted=[...entered].sort();
+  if([...expected].sort().every((t,i)=>t===sorted[i]))return 'ترتيب أجزاء الكود مختلف عن المرجع.';
+ }
+ const groups=list=>{
+  const result=[];
+  for(let i=0;i<list.length;){
+   const t=list[i++];
+   if(opening(t)){const attrs=[];while(i<list.length&&prop(list[i]))attrs.push(list[i++]);result.push({t,attrs});}
+   else if(text(t)){const words=[t];while(i<list.length&&text(list[i]))words.push(list[i++]);result.push({t:'text',words});}
+   else result.push({t});
+  }
+  return result;
+ };
+ const a=groups(expected),b=groups(entered);
+ if(a.length!==b.length||!a.every((g,i)=>g.t===b[i].t))return '';
+ const diff=a.map((g,i)=>({g,other:b[i],i})).filter(({g,other})=>JSON.stringify(g)!==JSON.stringify(other));
+ if(diff.length!==1)return '';
+ const {g,other,i}=diff[0];
+ if(g.words){
+  const before=a[i-1]?.t,after=a[i+1]?.t;
+  if(before&&opening(before)&&after==='/'+before.slice(1))return (/^<(?:title|h[1-6])$/.test(before)?'نص العنوان':'النص داخل الوسم')+' '+tag(before)+' مختلف عن المرجع.';
+  return 'النص المكتوب مختلف عن المرجع.';
+ }
+ if(g.attrs){
+  const attrs=new Map(g.attrs.map(t=>[propName(t),t])), given=new Map(other.attrs.map(t=>[propName(t),t]));
+  const changes=[...new Set([...attrs.keys(),...given.keys()])].filter(name=>attrs.get(name)!==given.get(name));
+  if(changes.length!==1)return '';
+  const name=changes[0],part='الخاصية '+literal(name)+' في الوسم '+tag(g.t);
+  if(!given.has(name))return part+' ناقصة مقارنةً بالمرجع.';
+  if(!attrs.has(name))return part+' زائدة مقارنةً بالمرجع.';
+  return 'قيمة '+part+' تختلف عن المرجع.';
+ }
+ return '';
+}
+
 function configureTypingOnly(input,body,make){
  const note=make('p','اكتب الكود يدويًا. اللصق والسحب غير متاحين في خانة الإجابة.','reference-check-help');
  note.id=input.id+'Typing';input.setAttribute('aria-describedby',note.id);input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','off');
@@ -970,7 +1031,7 @@ function addReferenceFeedback(body,input,ref,make,prior){
  const button=make('button','تحقّق من الإجابة','exam-btn reference-check');button.type='button';
  const status=make('p',null,'reference-feedback');status.id=input.id+'Feedback';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
  const help=make('p','المقارنة مع الكود المرجعي، وليست درجة السؤال. قد تختلف صياغة حل صحيح عن المرجع.','reference-check-help');help.id=input.id+'CheckHelp';button.setAttribute('aria-describedby',help.id);
- button.addEventListener('click',()=>{const current=checkReference(ref,input.value),previous=prior?checkReference(prior,input.value):null,r=previous?.percent>current.percent?previous:current;const hint=r.state==='adjust'?codeLookalikeHint(r===previous?prior:ref,input.value)||r.hint:r.hint;status.dataset.state=r.state;status.textContent=r.percent==null?r.hint:`نسبة المطابقة مع الكود المرجعي: ${ar(r.percent)}٪. ${r.state==='ok'?'مطابق.':r.state==='adjust'?'يحتاج تعديل.':''} ${hint}`.trim();button.textContent='أعد التحقّق من الإجابة';});
+ button.addEventListener('click',()=>{const current=checkReference(ref,input.value),previous=prior?checkReference(prior,input.value):null,r=previous?.percent>current.percent?previous:current;const chosen=r===previous?prior:ref,details=r.state==='adjust'?(codeLookalikeHint(chosen,input.value)||referenceDifferenceHint(chosen,input.value)):'';const hint=details?details+' يُرجى تعديل الجزء المشار إليه ثم إعادة التحقّق.':r.hint;status.dataset.state=r.state;status.textContent=r.percent==null?r.hint:`نسبة المطابقة مع الكود المرجعي: ${ar(r.percent)}٪. ${r.state==='ok'?'مطابق.':r.state==='adjust'?'يحتاج تعديل.':''} ${hint}`.trim();button.textContent='أعد التحقّق من الإجابة';});
  input.addEventListener('input',()=>{if(!status.dataset.state||status.dataset.state==='stale')return;status.dataset.state='stale';status.textContent='عدّلت إجابتك. اضغط «أعد التحقّق من الإجابة» لتحديث النسبة.';});
  body.append(button,help,status);
 }
