@@ -867,11 +867,10 @@ function examArabicText(s){return s.normalize('NFC').replace(/[أإآٱ]/g,'ا')
 function examAttributeValue(name,value){
  const s=value.normalize('NFC').toLowerCase();
  if(/^(checked|required)$/.test(name))return '';
- if(/^(alt|title|placeholder|aria-label|value)$/.test(name))return examArabicText(s.trim().replace(/\s+/gu,' '));
+ if(/^(alt|title|placeholder|aria-label|value)$/.test(name))return examArabicText(s).replace(/\s+/gu,'');
  return s.replace(/\s+/gu,'');
 }
-function examLinkTolerance(ref){return ref===examReferenceCommands[17]||ref===examReferenceCommands[18];}
-function referenceTokens(source,rawWords,lenient=false){
+function referenceTokens(source,rawWords){
  const lex=/<!--[\s\S]*?-->|<!doctype[\t\n\f\r ]+html[\t\n\f\r ]*>|<\/?[a-z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+|</igy;
  const out=[]; let part;
  while((part=lex.exec(source))){
@@ -879,7 +878,7 @@ function referenceTokens(source,rawWords,lenient=false){
   if(x.startsWith('<!--'))continue;
   if(/^<!doctype/i.test(x)){out.push('doctype:html');continue;}
   const tag=/^<(\/?)([a-z][\w:-]*)([\s\S]*)>$/i.exec(x);
-  if(!tag){if(x==='<')return null;for(const w of x.trim().split(/\s+/u).filter(Boolean)){if(rawWords)rawWords[out.length]=w;out.push('text:'+examArabicText(lenient?w.toLowerCase():w));}continue;}
+  if(!tag){if(x==='<')return null;for(const w of x.trim().split(/\s+/u).filter(Boolean)){if(rawWords)rawWords[out.length]=w;out.push('text:'+examArabicText(w.toLowerCase()));}continue;}
   const [,close,rawName,tail]=tag,t=rawName.toLowerCase(),attrs=[];
   if(close){if(tail.trim())return null;out.push('/'+t);continue;}
   const src=tail, prop=/\s+([a-z_:][\w:.\-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=< >`]+)))?/iy, names=new Set();let i=0;
@@ -889,11 +888,7 @@ function referenceTokens(source,rawWords,lenient=false){
    if(/^\s*\/\s*$/.test(rest)&&/^(meta|img|input)$/.test(t))break;
    prop.lastIndex=i; const a=prop.exec(src); if(!a)return null;i=prop.lastIndex;
    const name=a[1].toLowerCase();if(names.has(name))return null;names.add(name);
-   let value=(a[2]??a[3]??a[4]??'').normalize('NFC');
-   if(/^(type|charset|dir|lang|target|method)$/.test(name))value=value.toLowerCase();
-   if(/^(alt|title|placeholder|aria-label|value)$/.test(name))value=examArabicText(value);
-   if(/^(checked|required)$/.test(name))value='';
-   if(lenient)value=examAttributeValue(name,a[2]??a[3]??a[4]??'');
+   const value=examAttributeValue(name,a[2]??a[3]??a[4]??'');
    attrs.push('@'+name+'='+value);
   }
   out.push('<'+t,...attrs.sort());
@@ -902,7 +897,7 @@ function referenceTokens(source,rawWords,lenient=false){
 }
 function checkReference(ref,source){
  if(!source.trim())return {percent:0,state:'blank',hint:'اكتب الكود أولًا ثم اضغط «تحقّق من الإجابة».'};
- const lenient=examLinkTolerance(ref),expected=referenceTokens(ref,null,lenient),entered=referenceTokens(source,null,lenient);
+ const expected=referenceTokens(ref),entered=referenceTokens(source);
  if(!entered)return {percent:0,state:'adjust',hint:'راجع كتابة الوسوم وعلامات الاقتباس، ثم تحقّق مرة أخرى.'};
  if(!expected?.length)return {state:'unavailable',hint:'تعذّر إجراء المقارنة لهذا السؤال.'};
  const dp=new Uint16Array(entered.length+1);
@@ -912,14 +907,13 @@ function checkReference(ref,source){
  return {percent,state:exact?'ok':'adjust',hint:exact?'':'راجع الفرق بين كودك والكود المرجعي، ثم عدّل وحاول مرة أخرى.'};
 }
 function codeLookalikeHint(ref,source){
- const lenient=examLinkTolerance(ref);
  const read=s=>{
   const words=[];
   for(const m of s.replace(/<!--[\s\S]*?-->/g,'').matchAll(/<(\/?)([a-z0-9][\w:-]*)(?=[\s/>])((?:[^<>"']|"[^"]*"|'[^']*')*)>/gi)){
    words.push(['وسم',m[2].toLowerCase()]);
    if(!m[1])for(const a of m[3].matchAll(/\s+([a-z0-9_:][\w:.\-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=< >`]+)))?/gi)){
     words.push(['خاصية',a[1].toLowerCase()]);
-    const v=lenient?examAttributeValue(a[1].toLowerCase(),a[2]??a[3]??a[4]??''):(a[2]??a[3]??a[4]);if(v&&/^[\w.\/:#-]+$/.test(v))words.push(['قيمة',v]);
+    const v=examAttributeValue(a[1].toLowerCase(),a[2]??a[3]??a[4]??'');if(v&&/^[\w.\/:#-]+$/.test(v))words.push(['قيمة',v]);
    }
   }
   return words;
@@ -938,7 +932,7 @@ function codeLookalikeHint(ref,source){
  return found.join(' ');
 }
 function referenceDifferenceHint(ref,source){
- const lenient=examLinkTolerance(ref),expected=referenceTokens(ref,null,lenient),entered=referenceTokens(source,null,lenient);
+ const expected=referenceTokens(ref),entered=referenceTokens(source);
  if(!expected||!entered)return '';
  const literal=s=>'«\u2066'+s+'\u2069»', opening=t=>t.startsWith('<'), closing=t=>t.startsWith('/'), prop=t=>t.startsWith('@'), text=t=>t.startsWith('text:'), propName=t=>t.slice(1,t.indexOf('='));
  const tag=t=>literal(opening(t)?t+'>':closing(t)?'<'+t+'>':t);
@@ -1000,7 +994,7 @@ function referenceDifferenceHint(ref,source){
 
 // Pinpoint a single text edit without guessing when several words differ.
 function examExactWordHint(ref,source){
- const a=[],b=[],lenient=examLinkTolerance(ref),expected=referenceTokens(ref,a,lenient),entered=referenceTokens(source,b,lenient);
+ const a=[],b=[],expected=referenceTokens(ref,a),entered=referenceTokens(source,b);
  if(!expected||!entered)return '';
  const label=s=>'«\u2068'+s+'\u2069»';
  let i=0;while(i<expected.length&&i<entered.length&&expected[i]===entered[i])i++;
