@@ -871,17 +871,26 @@ function examAttributeValue(name,value){
  if(/^(alt|title|placeholder|aria-label|value)$/.test(name))return examArabicText(s).replace(/\s+/gu,'');
  return s.replace(/\s+/gu,'');
 }
-function referenceTokens(source,rawWords){
+const EXAM_MDN_LEGACY=["  <p>تعلّم المزيد من\n    <a href=\"https://developer.mozilla.org/ar/docs/Web/HTML\">توثيق HTML في MDN</a>\n  </p>","  <p>تعلّم المزيد من\n    <a href=\"https://developer.mozilla.org/ar/docs/Web/HTML\" target=\"_blank\">توثيق HTML في MDN</a>\n  </p>"];
+function examAnchorOrderFlexible(ref){return ref===EXAM_MDN_LEGACY[0]||ref===EXAM_MDN_LEGACY[1];}
+function referenceTokens(source,rawWords,flexibleAnchor=false){
  const lex=/<!--[\s\S]*?-->|<!doctype[\t\n\f\r ]+html[\t\n\f\r ]*>|<\/?[a-z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+|</igy;
- const out=[]; let part;
+ const out=[]; let part,inAnchor=false;
  while((part=lex.exec(source))){
   const x=part[0];
   if(x.startsWith('<!--'))continue;
   if(/^<!doctype/i.test(x)){out.push('doctype:html');continue;}
   const tag=/^<(\/?)([a-z][\w:-]*)([\s\S]*)>$/i.exec(x);
-  if(!tag){if(x==='<')return null;for(const w of x.trim().split(/\s+/u).filter(Boolean)){if(rawWords)rawWords[out.length]=w;out.push('text:'+examArabicText(w.toLowerCase()));}continue;}
+  if(!tag){
+   if(x==='<')return null;
+   const words=x.trim().split(/\s+/u).filter(Boolean).map(word=>({word,normalized:examArabicText(word.toLowerCase())}));
+   // Ignore only word order inside the link, and keep duplicates significant.
+   if(flexibleAnchor&&inAnchor)words.sort((a,b)=>a.normalized<b.normalized?-1:a.normalized>b.normalized?1:0);
+   for(const item of words){if(rawWords)rawWords[out.length]=item.word;out.push('text:'+item.normalized);}
+   continue;
+  }
   const [,close,rawName,tail]=tag,t=rawName.toLowerCase(),attrs=[];
-  if(close){if(tail.trim())return null;out.push('/'+t);continue;}
+  if(close){if(tail.trim())return null;if(t==='a')inAnchor=false;out.push('/'+t);continue;}
   const src=tail, prop=/\s+([a-z_:][\w:.\-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=< >`]+)))?/iy, names=new Set();let i=0;
   while(i<src.length){
    const rest=src.slice(i);
@@ -892,13 +901,14 @@ function referenceTokens(source,rawWords){
    const value=examAttributeValue(name,a[2]??a[3]??a[4]??'');
    attrs.push('@'+name+'='+value);
   }
+  if(t==='a')inAnchor=true;
   out.push('<'+t,...attrs.sort());
  }
  return out;
 }
 function checkReference(ref,source){
  if(!source.trim())return {percent:0,state:'blank',hint:'اكتب الكود أولًا ثم اضغط «تحقّق من الإجابة».'};
- const expected=referenceTokens(ref),entered=referenceTokens(source);
+ const flexible=examAnchorOrderFlexible(ref),expected=referenceTokens(ref,null,flexible),entered=referenceTokens(source,null,flexible);
  if(!entered)return {percent:0,state:'adjust',hint:'راجع كتابة الوسوم وعلامات الاقتباس، ثم تحقّق مرة أخرى.'};
  if(!expected?.length)return {state:'unavailable',hint:'تعذّر إجراء المقارنة لهذا السؤال.'};
  const dp=new Uint16Array(entered.length+1);
@@ -933,7 +943,7 @@ function codeLookalikeHint(ref,source){
  return found.join(' ');
 }
 function referenceDifferenceHint(ref,source){
- const expected=referenceTokens(ref),entered=referenceTokens(source);
+ const flexible=examAnchorOrderFlexible(ref),expected=referenceTokens(ref,null,flexible),entered=referenceTokens(source,null,flexible);
  if(!expected||!entered)return '';
  const literal=s=>'«\u2066'+s+'\u2069»', opening=t=>t.startsWith('<'), closing=t=>t.startsWith('/'), prop=t=>t.startsWith('@'), text=t=>t.startsWith('text:'), propName=t=>t.slice(1,t.indexOf('='));
  const tag=t=>literal(opening(t)?t+'>':closing(t)?'<'+t+'>':t);
@@ -995,7 +1005,7 @@ function referenceDifferenceHint(ref,source){
 
 // Pinpoint a single text edit without guessing when several words differ.
 function examExactWordHint(ref,source){
- const a=[],b=[],expected=referenceTokens(ref,a),entered=referenceTokens(source,b);
+ const a=[],b=[],flexible=examAnchorOrderFlexible(ref),expected=referenceTokens(ref,a,flexible),entered=referenceTokens(source,b,flexible);
  if(!expected||!entered)return '';
  const label=s=>'«\u2068'+s+'\u2069»';
  let i=0;while(i<expected.length&&i<entered.length&&expected[i]===entered[i])i++;
@@ -1029,13 +1039,13 @@ function configureTypingOnly(input,body,make){
 const EXAM_Q8_PUNCTUATED="  <p>في مادة التقنية الرقمية: هذه أول صفحة أبنيها.</p>";
 const EXAM_Q8_PRIOR="  <p>هذه أول صفحة أبنيها بلغة HTML في مادة التقنية الرقمية.</p>";
 const EXAM_Q13_PRIOR="    <li>إنشاء مجلد المشروع</li>\n    <li>كتابة الكود في Visual Studio Code</li>\n    <li>فتح الصفحة في المتصفح والتأكد منها</li>\n  </ol>";
-function addReferenceFeedback(body,input,ref,make,alternates=[]){
+function addReferenceFeedback(body,input,ref,make,alternates=[],preferCurrent=false){
  const button=make('button','تحقّق من الإجابة','exam-btn reference-check');button.type='button';
  const status=make('p',null,'reference-feedback');status.id=input.id+'Feedback';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
  const help=make('p','المقارنة مع الكود المرجعي، وليست درجة السؤال. قد تختلف صياغة حل صحيح عن المرجع.','reference-check-help');help.id=input.id+'CheckHelp';button.setAttribute('aria-describedby',help.id);
  button.addEventListener('click',()=>{
   const candidates=[ref,...alternates].map(code=>({code,result:checkReference(code,input.value)}));
-  const best=candidates.reduce((a,b)=>(b.result.percent??-1)>(a.result.percent??-1)?b:a),r=best.result;
+  const best=preferCurrent?(candidates.find(c=>c.result.percent===100)||candidates[0]):candidates.reduce((a,b)=>(b.result.percent??-1)>(a.result.percent??-1)?b:a),r=best.result;
   status.dataset.state=r.state;
   if(r.percent==null)status.textContent=r.hint;
   else{
@@ -1070,7 +1080,7 @@ function renderClip(parent,k,make){
   finally{busy=false;}
  });
 }
-const examReferenceCommands=["\u003c!DOCTYPE html>", "\u003chtml lang=\"ar\" dir=\"rtl\">", "\u003chead>\n  \u003cmeta charset=\"UTF-8\">", "  \u003ctitle>صفحتي الأولى\u003c/title>", "\u003c/head>\n\u003cbody>", "  \u003ch1>أهلًا بكم في صفحتي\u003c/h1>", "  \u003ch2>نبذة عني\u003c/h2>", "  \u003cp>في مادة التقنية الرقمية هذه أول صفحة أبنيها\u003c/p>", "  \u003cimg src=\"my-image.jpg\"\n       alt=\"صورة من مدرستي\"\n       width=\"480\">", "  \u003ch2>هواياتي\u003c/h2>\n  \u003cul>", "    \u003cli>البرمجة\u003c/li>\n    \u003cli>القراءة\u003c/li>\n    \u003cli>كرة القدم\u003c/li>\n  \u003c/ul>", "  \u003ch2>خطوات تنفيذ المشروع\u003c/h2>\n  \u003col>", "    \u003cli>إنشاء مجلد المشروع\u003c/li>\n    \u003cli>كتابة الكود في فيجوال ستوديو كود\u003c/li>\n    \u003cli>فتح الصفحة في المتصفح والتأكد منها\u003c/li>\n  \u003c/ol>", "  \u003ch2>جدول حصصي\u003c/h2>\n  \u003ctable border=\"1\">", "    \u003ctr>\u003cth>اليوم\u003c/th>\u003cth>المادة\u003c/th>\u003cth>الحصة\u003c/th>\u003c/tr>", "    \u003ctr>\u003ctd>الأحد\u003c/td>\u003ctd>التقنية الرقمية\u003c/td>\u003ctd>الأولى\u003c/td>\u003c/tr>", "    \u003ctr>\u003ctd>الثلاثاء\u003c/td>\u003ctd>الرياضيات\u003c/td>\u003ctd>الثانية\u003c/td>\u003c/tr>\n  \u003c/table>", "  \u003cp>تعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\">توثيق HTML في MDN\u003c/a>\n  \u003c/p>", "  \u003cp>تعلّم المزيد من\n    \u003ca href=\"https://developer.mozilla.org/ar/docs/Web/HTML\" target=\"_blank\">توثيق HTML في MDN\u003c/a>\n  \u003c/p>", "  \u003ch2>تواصل معي\u003c/h2>\n  \u003cform action=\"#\" method=\"post\">", "    \u003cp>\u003clabel for=\"name\">الاسم:\u003c/label>\u003cbr>\n    \u003cinput type=\"text\" id=\"name\" name=\"name\" required>\u003c/p>", "    \u003cp>\u003clabel for=\"email\">البريد الإلكتروني:\u003c/label>\u003cbr>\n    \u003cinput type=\"email\" id=\"email\" name=\"email\" required>\u003c/p>", "    \u003cp>طريقة التواصل المفضلة:\u003cbr>\n      \u003clabel>\u003cinput type=\"radio\" name=\"contact\" value=\"email\" checked> البريد\u003c/label>\n      \u003clabel>\u003cinput type=\"radio\" name=\"contact\" value=\"phone\"> الهاتف\u003c/label>\u003c/p>", "    \u003cp>\u003clabel>\u003cinput type=\"checkbox\" name=\"subscribe\" value=\"yes\"> اشترك في النشرة البريدية\u003c/label>\u003c/p>\n    \u003cp>\u003clabel for=\"message\">رسالتك:\u003c/label>\u003cbr>\n    \u003ctextarea id=\"message\" name=\"message\" rows=\"4\" cols=\"40\">\u003c/textarea>\u003c/p>", "    \u003cinput type=\"submit\" value=\"إرسال\">\n  \u003c/form>\n\u003c/body>\n\u003c/html>"];
+const examReferenceCommands=["<!DOCTYPE html>","<html lang=\"ar\" dir=\"rtl\">","<head>\n  <meta charset=\"UTF-8\">","  <title>صفحتي الأولى</title>","</head>\n<body>","  <h1>أهلًا بكم في صفحتي</h1>","  <h2>نبذة عني</h2>","  <p>في مادة التقنية الرقمية هذه أول صفحة أبنيها</p>","  <img src=\"my-image.jpg\"\n       alt=\"صورة من مدرستي\"\n       width=\"480\">","  <h2>هواياتي</h2>\n  <ul>","    <li>البرمجة</li>\n    <li>القراءة</li>\n    <li>كرة القدم</li>\n  </ul>","  <h2>خطوات تنفيذ المشروع</h2>\n  <ol>","    <li>إنشاء مجلد المشروع</li>\n    <li>كتابة الكود في فيجوال ستوديو كود</li>\n    <li>فتح الصفحة في المتصفح والتأكد منها</li>\n  </ol>","  <h2>جدول حصصي</h2>\n  <table border=\"1\">","    <tr><th>اليوم</th><th>المادة</th><th>الحصة</th></tr>","    <tr><td>الأحد</td><td>التقنية الرقمية</td><td>الأولى</td></tr>","    <tr><td>الثلاثاء</td><td>الرياضيات</td><td>الثانية</td></tr>\n  </table>","  <p>تعلّم المزيد من\n    <a href=\"https://developer.mozilla.org/ar/docs/Web/HTML\">MDN Web Docs</a>\n  </p>","  <p>تعلّم المزيد من\n    <a href=\"https://developer.mozilla.org/ar/docs/Web/HTML\" target=\"_blank\">MDN Web Docs</a>\n  </p>","  <h2>تواصل معي</h2>\n  <form action=\"#\" method=\"post\">","    <p><label for=\"name\">الاسم:</label><br>\n    <input type=\"text\" id=\"name\" name=\"name\" required></p>","    <p><label for=\"email\">البريد الإلكتروني:</label><br>\n    <input type=\"email\" id=\"email\" name=\"email\" required></p>","    <p>طريقة التواصل المفضلة:<br>\n      <label><input type=\"radio\" name=\"contact\" value=\"email\" checked> البريد</label>\n      <label><input type=\"radio\" name=\"contact\" value=\"phone\"> الهاتف</label></p>","    <p><label><input type=\"checkbox\" name=\"subscribe\" value=\"yes\"> اشترك في النشرة البريدية</label></p>\n    <p><label for=\"message\">رسالتك:</label><br>\n    <textarea id=\"message\" name=\"message\" rows=\"4\" cols=\"40\"></textarea></p>","    <input type=\"submit\" value=\"إرسال\">\n  </form>\n</body>\n</html>"];
 // Display isolation only. Do not insert direction controls into the HTML source or answers.
 const examArabicRun=/\p{Script=Arabic}/u;
 function examDisplayRun(parent,text,dir){
@@ -1136,7 +1146,7 @@ function renderQuestions(rows){
   card.append(instructions);renderClip(card,k,make);
   if(q.context)card.append(make('p',q.context,'offline-context'));
   card.querySelectorAll('h3,.inst,.exec-steps li,.supp-note,.grading-note,.offline-context').forEach(examDisplayProse);
-  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);configureTypingOnly(inp,body,make);addReferenceFeedback(body,inp,examReferenceCommands[k],make,k===7?[EXAM_Q8_PUNCTUATED,EXAM_Q8_PRIOR]:k===12?[EXAM_Q13_PRIOR]:[]);card.append(body);container.append(card);
+  label.htmlFor='codeAnswer'+id;inp.id=label.htmlFor;inp.dir='ltr';inp.rows=4;inp.maxLength=1200;inp.spellcheck=false;inp.autocomplete='off';inp.placeholder='اكتب الكود هنا';inp.addEventListener('input',refresh);body.append(label,inp);configureTypingOnly(inp,body,make);addReferenceFeedback(body,inp,examReferenceCommands[k],make,k===7?[EXAM_Q8_PUNCTUATED,EXAM_Q8_PRIOR]:k===12?[EXAM_Q13_PRIOR]:(k===17||k===18)?[EXAM_MDN_LEGACY[k-17]]:[],k===17||k===18);card.append(body);container.append(card);
  });
  cards=[...container.querySelectorAll('article')];inputs=cards.map(c=>c.querySelector('textarea'));
  const map=$('liveQuestionMap');map.replaceChildren(...cards.map((_,k)=>{const b=make('button',ar(k+1),'pal-btn');b.type='button';b.setAttribute('aria-label','السؤال '+ar(k+1));b.addEventListener('click',()=>jump(k));return b;}));return true;
